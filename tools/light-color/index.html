@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>光色螢幕 — 南十字天文台</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; user-select: none;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif; }
+  body.playing { cursor: none; }
+  #label { position: fixed; left: 50%; bottom: 6vh; transform: translateX(-50%);
+    font-size: 6vh; color: #888; background: rgba(0,0,0,.55); padding: 1vh 3vh; border-radius: 2vh;
+    transition: opacity .6s; opacity: 0; pointer-events: none; }
+  #menu { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: #0b1530; color: #dde4f5; padding: 4vh; cursor: default; }
+  #menu .box { max-width: 900px; width: 100%; }
+  #menu h1 { margin: 0 0 1vh; font-size: clamp(26px, 5vh, 44px); color: #fff; }
+  #menu p { margin: .6em 0; font-size: clamp(15px, 2.4vh, 20px); line-height: 1.7; color: #a9b4d6; }
+  #menu b { color: #fff; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; margin: 2.4vh 0; }
+  .swatches button { font: inherit; font-size: 18px; font-weight: 700; border: 2px solid #2a3d74; border-radius: 14px;
+    padding: 22px 8px; cursor: pointer; }
+  .swatches button small { display: block; font-size: 13px; font-weight: 400; opacity: .75; }
+  #corner { position: fixed; left: 0; top: 0; width: 12vmin; height: 12vmin; z-index: 2; }
+</style>
+</head>
+<body>
+<div id="label"></div>
+<div id="corner" title="回到選單"></div>
+<div id="menu"><div class="box">
+  <h1>光色螢幕</h1>
+  <p>把整個螢幕變成單一顏色的燈，教室關燈後就是一盞會換色的大光源。點一個顏色開始。</p>
+  <div class="swatches" id="swatches"></div>
+  <p><b>換色</b>：按數字鍵 1–6（0 是全黑），或按空白鍵、點一下畫面換下一個顏色。<br>
+     <b>回到這個選單</b>：按 H，或點畫面左上角。<b>全螢幕</b>：按 F。<b>顯示／隱藏顏色名稱</b>：按 L。</p>
+  <p>上課用法：先用紅、綠、藍、橘讓學生分辨色紙，再換冷白揭曉答案；接著問「路燈全部換白光最好嗎？」</p>
+</div></div>
+<script>
+  const colors = [
+    { key: "1", name: "紅", c: "#FF0000", fg: "#fff" },
+    { key: "2", name: "橘", c: "#FF8000", fg: "#000" },
+    { key: "3", name: "綠", c: "#00FF00", fg: "#000" },
+    { key: "4", name: "藍", c: "#0000FF", fg: "#fff" },
+    { key: "5", name: "暖白", c: "#FFD6A0", fg: "#000" },
+    { key: "6", name: "冷白", c: "#FFFFFF", fg: "#000" },
+    { key: "0", name: "全黑", c: "#000000", fg: "#fff" }
+  ];
+  const label = document.getElementById("label");
+  const menu = document.getElementById("menu");
+  const corner = document.getElementById("corner");
+  let idx = -1, showLabel = true, timer = null;
+
+  const sw = document.getElementById("swatches");
+  colors.forEach((x, i) => {
+    const b = document.createElement("button");
+    b.style.background = x.c; b.style.color = x.fg;
+    b.innerHTML = x.name + "<small>按 " + x.key + "</small>";
+    b.addEventListener("click", e => { e.stopPropagation(); setColor(i); });
+    sw.appendChild(b);
+  });
+
+  function setColor(i) {
+    idx = i;
+    menu.style.display = "none";
+    document.body.classList.add("playing");
+    document.body.style.background = colors[i].c;
+    if (showLabel) {
+      label.textContent = colors[i].name;
+      label.style.opacity = 1;
+      clearTimeout(timer);
+      timer = setTimeout(() => label.style.opacity = 0, 1200);
+    }
+  }
+  function next() { setColor((idx + 1) % (colors.length - 1)); }
+  function openMenu() {
+    menu.style.display = "flex";
+    document.body.classList.remove("playing");
+  }
+  function menuOpen() { return menu.style.display !== "none"; }
+
+  document.addEventListener("keydown", e => {
+    const k = e.key.toLowerCase();
+    const found = colors.findIndex(x => x.key === k);
+    if (found >= 0) { setColor(found); return; }
+    if (k === " ") { e.preventDefault(); next(); }
+    else if (k === "f") {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen();
+    }
+    else if (k === "l") { showLabel = !showLabel; label.style.opacity = 0; }
+    else if (k === "h" || k === "escape") { menuOpen() && idx >= 0 ? setColor(idx) : openMenu(); }
+  });
+  corner.addEventListener("click", e => { e.stopPropagation(); openMenu(); });
+  document.addEventListener("click", () => { if (!menuOpen()) next(); });
+</script>
+</body>
+</html>
