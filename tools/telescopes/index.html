@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>太空中的三隻大眼睛</title>
+<meta name="claude:search" content="給國小高年級的太空望遠鏡簡報，用方向鍵一頁一頁播放。介紹哈伯、韋伯、羅曼三台太空望遠鏡，有 NASA 照片、可以旋轉的 3D 模型、三台照比例比大小、比較表，以及羅曼第一張船底座星雲照片和認領像素活動。深色星空風格的天文課投影片。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* VOICE: 天文社老師在教室投影，大字、一頁一個重點
+   IDEA: 天文台導覽簡報——照片、3D 實物輪流上場
+   PICTURE: 每台望遠鏡一頁照片＋一頁可旋轉 3D 模型，最後三台照比例並排
+   COLOUR and TYPE: 夜空深藍、韋伯金、羅曼藍；Noto Sans TC + Space Grotesk 數字
+   LAYOUT: 1920×1080 舞台等比縮放，方向鍵換頁 */
+:root{color-scheme:dark;--bg:#0A0F24;--panel:#151C3C;--line:#2a3466;--ink:#EEF0F7;--mute:#AEB8D3;--gold:#E8B44A;--blue:#5BC0EB}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#03050d;color:var(--ink);font-family:'Noto Sans TC',system-ui,sans-serif;overflow:hidden}
+.n{font-family:'Space Grotesk','Noto Sans TC',sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+.slide{position:absolute;inset:0;padding:96px 120px;display:none;flex-direction:column}
+.slide.on{display:flex;animation:in .45s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.alt{background:#10163a}
+.kick{font-size:30px;font-weight:700;color:var(--gold);margin:0 0 14px}
+.kick.b{color:var(--blue)}
+h1{font-size:132px;font-weight:900;line-height:1.08;margin:0 0 30px}
+h2{font-size:76px;font-weight:900;line-height:1.12;margin:0 0 44px}
+h3{font-size:42px;font-weight:700;margin:0 0 14px;line-height:1.25}
+p{font-size:34px;line-height:1.55;color:var(--mute);margin:0}
+img{display:block;width:100%;height:100%;object-fit:cover;border-radius:22px;background:#000}
+.cap{font-size:24px;color:var(--mute);margin-top:12px}
+.cards{display:flex;gap:36px}
+.card{flex:1;background:var(--panel);border-radius:26px;padding:44px}
+.num{font-size:96px;font-weight:700;line-height:1;color:var(--blue);white-space:nowrap}
+.gold .num,.num.g{color:var(--gold)}
+.num small{font-size:36px;margin-left:6px}
+.lab{font-size:28px;color:var(--mute);margin-top:14px;line-height:1.45}
+.note{font-size:36px;line-height:1.55;color:var(--ink);border-left:8px solid var(--blue);padding-left:30px}
+.gold .note{border-color:var(--gold)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;flex:1;min-height:0}
+.split .ph{display:grid;grid-template-rows:1fr auto;min-height:0}
+.split .tx{display:flex;flex-direction:column;justify-content:center;gap:36px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.stats .card{padding:30px}
+.stats .num{font-size:68px}
+.stats .num small{font-size:28px}
+.stats .lab{font-size:24px}
+.view{position:relative;flex:1;min-height:0;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#1b2658,#050816 72%);border:1px solid var(--line)}
+.view canvas{position:absolute;inset:0;width:100%!important;height:100%!important;cursor:grab;touch-action:none}
+.view .tag{position:absolute;left:28px;top:24px;font-size:28px;line-height:1.5;color:var(--ink);background:rgba(8,12,30,.8);border:1px solid var(--line);border-radius:16px;padding:14px 22px;max-width:900px;pointer-events:none}
+.view .tag b{color:var(--gold)}
+.view .lbl{position:absolute;bottom:26px;font-size:30px;font-weight:700;transform:translateX(-50%);pointer-events:none;text-shadow:0 2px 8px #000}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;flex:1;min-height:0}
+.row3 figure{margin:0;display:grid;grid-template-rows:1fr auto;min-height:0}
+.row3 h3{margin-top:16px;font-size:36px}
+.row3 .cap{margin-top:4px}
+.px img{image-rendering:pixelated;object-fit:cover}
+table{width:100%;border-collapse:collapse}
+th,td{font-size:36px;text-align:left;padding:22px 26px;border-bottom:2px solid var(--line)}
+thead th{color:var(--gold);border-bottom:4px solid var(--gold)}
+tbody th{color:var(--mute);font-weight:400}
+.big{font-size:60px;font-weight:900;line-height:1.35;color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.step{background:#fbf3de;border-radius:24px;padding:36px;color:#1b1404;font-size:32px;line-height:1.5}
+.step .n{display:block;font-size:72px;font-weight:700;color:#9a6a00;line-height:1;margin-bottom:16px}
+.goldbg{background:var(--gold)}
+.goldbg h2,.goldbg p{color:#1b1404}
+.hud{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;z-index:5;opacity:.35;transition:opacity .2s}
+.hud:hover,.hud:focus-within{opacity:1}
+.hud button{font:700 16px 'Noto Sans TC',sans-serif;min-width:44px;min-height:44px;border-radius:12px;border:1px solid #3a4680;background:#0d1330;color:var(--ink);cursor:pointer;padding:0 12px}
+.hud button:focus-visible{outline:3px solid var(--blue)}
+.hud span{font:600 15px 'Space Grotesk',sans-serif;color:var(--mute);min-width:56px;text-align:center}
+.bar{position:fixed;left:0;bottom:0;height:4px;background:var(--gold);z-index:5;transition:width .3s}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);position:relative;margin-top:20px}
+.tl::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:4px;background:var(--line)}
+.tl div{position:relative;padding-top:64px;font-size:30px;color:var(--mute);text-align:center}
+.tl div::before{content:"";position:absolute;left:50%;top:10px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--blue)}
+.tl b{display:block;font-size:52px;color:var(--ink);margin-bottom:6px}
+.tl .hl::before{background:var(--gold);width:40px;height:40px;top:4px;margin-left:-20px}
+.tl .hl b{color:var(--gold)}
+.frag{opacity:0;transform:translateY(20px);transition:opacity .4s,transform .4s}
+.frag.shown{opacity:1;transform:none}
+.hint-q{font-size:28px;color:var(--mute);margin:-24px 0 28px}
+.cmp{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;cursor:ew-resize;touch-action:none;--x:50%}
+.cmp img{position:absolute;inset:0;border-radius:0;object-fit:cover;pointer-events:none}
+.cmp .top{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--x);width:6px;margin-left:-3px;background:#fff;box-shadow:0 0 12px #000}
+.cmp .handle span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#fff;color:#0A0F24;font-size:40px;display:grid;place-items:center}
+.cmp .side{position:absolute;top:20px;font-size:30px;font-weight:700;background:rgba(5,8,22,.75);padding:8px 18px;border-radius:12px}
+.cmp .l{left:20px}.cmp .r{right:20px}
+.pick{display:flex;gap:14px;margin-bottom:20px}
+.pick button{font:700 28px 'Noto Sans TC',sans-serif;padding:12px 28px;border-radius:999px;border:2px solid #3a4680;background:#0d1330;color:var(--ink);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1b1404}
+.zv{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;background:#000}
+.zw{position:absolute;left:0;top:0;width:6000px;height:3731px;transform-origin:0 0;transition:transform 1.8s cubic-bezier(.65,0,.2,1)}
+.zw.now{transition:none}
+.zbase{position:absolute;left:0;top:0;width:6000px!important;height:3731px!important;border-radius:0;object-fit:fill}
+.ov{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:0;object-fit:fill;opacity:0;transition:opacity .9s}
+.ov.on{opacity:1}
+.zsvg{position:absolute;left:0;top:0;width:6000px;height:3731px;pointer-events:none}
+.zsvg polygon{fill:none;stroke-width:4;vector-effect:non-scaling-stroke}
+#zring{fill:none;stroke:#fff;stroke-width:5;stroke-dasharray:14 10;vector-effect:non-scaling-stroke;transition:opacity .6s}
+.zsvg .pw{stroke:#E8B44A}.zsvg .ph{stroke:#5BC0EB;stroke-dasharray:10 6}
+.zleg{position:absolute;right:18px;top:16px;display:flex;gap:18px;background:rgba(5,8,22,.8);padding:10px 18px;border-radius:12px;font-size:24px}
+.zleg i{display:inline-block;width:18px;height:18px;border-radius:4px;margin-right:8px;vertical-align:-2px}
+.zsteps{display:flex;gap:14px;margin-top:18px}
+.zsteps button{font:700 26px 'Noto Sans TC',sans-serif;padding:10px 24px;border-radius:999px;border:2px solid #3a4680;background:#0d1330;color:var(--ink);cursor:pointer}
+.zsteps button.cur{background:var(--blue);border-color:var(--blue);color:#06101e}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide" style="background:#000;justify-content:flex-end">
+<img src="img/roman-carina.jpg" alt="羅曼拍的船底座星雲" style="position:absolute;inset:0;border-radius:0;opacity:.75">
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,8,22,.95) 8%,rgba(5,8,22,.2) 60%)"></div>
+<div style="position:relative">
+<p class="kick">南十字天文社・太空望遠鏡特輯</p>
+<h1>太空中的三隻大眼睛</h1>
+<p style="font-size:44px;color:var(--ink)">哈伯・韋伯・羅曼</p>
+</div>
+</section>
+
+<section class="slide alt">
+<p class="kick">先想一想</p>
+<h2>為什麼要把望遠鏡送上太空？</h2>
+<p class="hint-q">先想一想，再按 → 一個一個揭曉</p>
+<div class="cards" style="flex:1">
+<div class="card frag"><h3>空氣會晃</h3><p>大氣層一直在流動，星星會一閃一閃，照片就糊了。</p></div>
+<div class="card frag"><h3>白天、雲、雨</h3><p>地面有一半時間是白天，還常下雨、有雲。太空裡沒有這些問題。</p></div>
+<div class="card frag"><h3>有些光進不來</h3><p>紅外線、紫外線大多被空氣吸收掉，要到太空才看得到。</p></div>
+</div>
+</section>
+
+<section class="slide">
+<div class="split">
+<div class="ph"><img src="img/hubble-orbit.jpg" alt="哈伯太空望遠鏡飄在地球上空"><p class="cap">哈伯在地球上空（NASA）</p></div>
+<div class="tx">
+<div><p class="kick b">第一隻眼睛・1990 年發射</p><h2 style="margin:0">哈伯太空望遠鏡</h2></div>
+<div class="stats">
+<div class="card"><div class="num n">2.4<small>公尺</small></div><div class="lab">主鏡直徑</div></div>
+<div class="card"><div class="num n">540<small>公里</small></div><div class="lab">高空繞地球，95 分鐘一圈</div></div>
+<div class="card"><div class="num n">36<small>年</small></div><div class="lab">到現在還在工作</div></div>
+</div>
+<p class="note">剛上太空時鏡子磨歪了一點點，照片是糊的，等於「近視」。1993 年太空人飛上去幫它「戴眼鏡」才修好。</p>
+</div>
+</div>
+</section>
+
+<section class="slide alt">
+<p class="kick b">哈伯・轉轉看</p>
+<div class="view" data-m="hubble"><div class="tag"><b>哈伯</b>　長約 13 公尺，像一台大校車。前面的蓋子打開就是鏡筒，兩片金色的是太陽能板，還有天線負責跟地球通訊。<br>拖曳可以旋轉，滾輪可以縮放。<br><span style="font-size:22px;color:var(--mute)">3D 模型：NASA 3D Resources</span></div></div>
+</section>
+<section class="slide">
+<p class="kick b">哈伯的相簿</p>
+<div class="row3"><figure><img src="img/hubble-1990.jpg" alt="1990 年哈伯被太空梭機械手臂放進太空"><div><h3>1990：放進太空</h3><p class="cap">太空梭用機械手臂把它放出去</p></div></figure><figure><img src="img/hubble-1993.jpg" alt="1993 年太空人在太空中維修哈伯，下方是地球"><div><h3>1993：太空人幫它戴眼鏡</h3><p class="cap">太空人飛上去修好「近視」</p></div></figure><figure><img src="img/hubble-deep.jpg" alt="哈伯超深空影像，黑暗中滿滿都是遙遠的星系"><div><h3>超深空：每一點都是星系</h3><p class="cap">對準一小片「空空的」天空，拍到上萬個星系</p></div></figure></div>
+</section>
+
+
+<section class="slide gold">
+<div class="split">
+<div class="ph"><img src="img/webb-mirror.jpg" alt="韋伯的金色主鏡，由 18 片六角形鏡子拼成"><p class="cap">18 片金色鏡子拼成的主鏡（NASA）</p></div>
+<div class="tx">
+<div><p class="kick">第二隻眼睛・2021 年聖誕節發射</p><h2 style="margin:0">韋伯太空望遠鏡</h2></div>
+<div class="stats">
+<div class="card"><div class="num n">6.5<small>公尺</small></div><div class="lab">主鏡直徑，目前最大</div></div>
+<div class="card"><div class="num n">150<small>萬公里</small></div><div class="lab">約是月球距離的 4 倍</div></div>
+<div class="card"><div class="num n">−230<small>°C</small></div><div class="lab">要很冷才看得清紅外線</div></div>
+</div>
+<p class="note">專看<b style="color:var(--gold)">紅外線</b>，也就是「熱」的光。它能穿過灰塵，看到雲裡剛出生的星星。鏡子鍍金，因為金很會反射紅外線。</p>
+</div>
+</div>
+</section>
+
+<section class="slide alt">
+<p class="kick">韋伯・轉轉看</p>
+<div class="view" data-m="webb"><div class="tag"><b>韋伯</b>　上面金色的是 6.5 公尺主鏡，前方三根桿子撐著副鏡。下面五層銀紫色的遮陽板差不多有網球場那麼大，幫鏡子擋太陽的熱。<br><span style="font-size:22px;color:var(--mute)">3D 模型：NASA 3D Resources</span></div></div>
+</section>
+<section class="slide alt">
+<p class="kick">韋伯的相簿</p>
+<div class="row3"><figure><img src="img/webb-scale.jpg" alt="穿無塵衣的工程師站在韋伯主鏡前"><div><h3>看看人有多小</h3><p class="cap">工程師站在鏡子前面，鏡子比兩層樓還高</p></div></figure><figure><img src="img/webb-launch.jpg" alt="2021 年 12 月 25 日亞利安 5 號火箭載著韋伯升空"><div><h3>2021 聖誕節：發射</h3><p class="cap">坐上亞利安 5 號火箭出發</p></div></figure><figure><img src="img/webb-ring.jpg" alt="韋伯拍的南環星雲，左右兩張分別是不同紅外線相機拍的"><div><h3 style="color:var(--gold)">南環星雲</h3><p class="cap">一顆星死掉時吹出的氣體泡泡</p></div></figure></div>
+</section>
+
+
+<section class="slide">
+<div class="split">
+<div class="ph"><img src="img/roman-cleanroom.jpg" alt="羅曼太空望遠鏡在無塵室裡被吊起來測試"><p class="cap">羅曼在無塵室測試（NASA）</p></div>
+<div class="tx">
+<div><p class="kick b">第三隻眼睛・2026 年 8 月 30 日發射</p><h2 style="margin:0">羅曼太空望遠鏡</h2></div>
+<div class="stats">
+<div class="card"><div class="num n">2.4<small>公尺</small></div><div class="lab">跟哈伯一樣大，輕了 4 倍多</div></div>
+<div class="card"><div class="num n">100<small>倍</small></div><div class="lab">一張照片的天空面積是哈伯的 100 倍</div></div>
+<div class="card"><div class="num n">1000<small>倍</small></div><div class="lab">掃描天空約快 1000 倍</div></div>
+</div>
+<p class="note">哈伯像拿放大鏡看一小格；羅曼像換成超廣角鏡頭，一樣清楚，卻一次拍下一大片天空。</p>
+</div>
+</div>
+</section>
+
+<section class="slide alt">
+<p class="kick b">羅曼・轉轉看</p>
+<div class="view" data-m="roman"><div class="tag"><b>羅曼</b>　中間的鏡筒裡是 2.4 公尺主鏡，頂端斜斜的遮光罩擋掉旁邊的光，旁邊的太陽能板也兼當遮陽板。<br><span style="font-size:22px;color:var(--mute)">3D 模型：NASA 3D Resources</span></div></div>
+</section>
+<section class="slide">
+<p class="kick b">羅曼的相簿</p>
+<div class="row3"><figure><img src="img/roman-solar.jpg" alt="工程師在清潔羅曼的太陽能板"><div><h3>清潔太陽能板</h3><p class="cap">發射前把每一片都擦乾淨</p></div></figure><figure><img src="img/roman-fairing.jpg" alt="羅曼被裝進火箭頂端的整流罩"><div><h3>裝進火箭的「鼻子」</h3><p class="cap">整流罩像蛋殼一樣保護它</p></div></figure><figure><img src="img/roman-launch.jpg" alt="2026 年 8 月 30 日獵鷹重型火箭載著羅曼升空"><div><h3 style="color:var(--blue)">2026 年 8 月 30 日：發射</h3><p class="cap">坐上獵鷹重型火箭出發</p></div></figure></div>
+</section>
+
+
+<section class="slide">
+<p class="kick">照真實比例放在一起</p>
+<div class="view" data-m="all"><div class="tag"><b>三台一起比</b>　地上每一格是 1 公尺，橘色小人約 140 公分，就是你。<br><span style="font-size:22px;color:var(--mute)">3D 模型：NASA 3D Resources</span></div>
+<span class="lbl" style="left:22%">哈伯</span><span class="lbl" style="left:50%;color:var(--gold)">韋伯</span><span class="lbl" style="left:78%;color:var(--blue)">羅曼</span></div>
+</section>
+
+<section class="slide alt">
+<p class="kick">它們拍到的照片</p>
+<div class="row3">
+<figure><img src="img/hubble-pillars.jpg" alt="哈伯拍的老鷹星雲創生之柱"><div><h3>哈伯：創生之柱</h3><p class="cap">老鷹星雲裡正在長出星星的氣體柱</p></div></figure>
+<figure><img src="img/webb-cliffs.jpg" alt="韋伯拍的船底座星雲宇宙懸崖"><div><h3 style="color:var(--gold)">韋伯：宇宙懸崖</h3><p class="cap">船底座星雲的一小角，用紅外線拍</p></div></figure>
+<figure><img src="img/roman-carina.jpg" alt="羅曼拍的船底座星雲複合體"><div><h3 style="color:var(--blue)">羅曼：船底座一大片</h3><p class="cap">同一片星雲，羅曼一次拍下一大片</p></div></figure>
+</div>
+</section>
+<section class="slide alt" id="zoomS">
+<p class="kick b">放大來看：三台拍的範圍差多少？</p>
+<h2 id="zt" style="margin-bottom:20px">羅曼一次拍下的範圍</h2>
+<div class="zv" id="zv">
+<div class="zw" id="zw">
+<img class="zbase" src="img/zoom-roman-full.jpg" alt="羅曼拍的整片船底座星雲">
+<img class="ov" data-k="R" src="img/zoom-roman-close.jpg" alt="羅曼拍的宇宙懸崖特寫" style="width:2400px;height:1350px;transform:matrix(0.312178,-0.074076,0.074076,0.312178,2587.842828,2535.959653)">
+<img class="ov" data-k="W" src="img/zoom-webb.jpg" alt="韋伯拍的宇宙懸崖" style="width:2400px;height:1390px;transform:matrix(0.301249,-0.140809,0.140809,0.301249,2577.688498,2622.799855)">
+<img class="ov" data-k="H" src="img/zoom-hubble.jpg" alt="哈伯拍的宇宙懸崖" style="width:2400px;height:941px;transform:matrix(0.273343,-0.110914,0.110914,0.273343,2533.602751,2614.829470)">
+<svg class="zsvg" viewBox="0 0 6000 3731" aria-label="金框是韋伯拍的範圍，藍框是哈伯拍的範圍"><circle id="zring" cx="3037" cy="2663" r="520"/><polygon points="2577.7,2622.8 3300.7,2284.9 3496.4,2703.6 2773.4,3041.5" class="pw"/><polygon points="2533.6,2614.8 3189.6,2348.6 3294.0,2605.9 2638.0,2872.0" class="ph"/></svg>
+</div>
+<div class="zleg"><span><i style="background:#fff"></i>整張：羅曼</span><span><i style="background:var(--gold)"></i>金框：韋伯</span><span><i style="background:var(--blue)"></i>藍框：哈伯</span></div>
+</div>
+<div class="zsteps" role="group" aria-label="縮放步驟">
+<button data-z="0">① 羅曼的整張</button><button data-z="1">② 放大到懸崖</button><button data-z="2">③ 換成韋伯拍的</button><button data-z="3">④ 換成哈伯拍的</button>
+</div>
+<p class="note" id="zn" style="margin-top:18px;font-size:30px"></p>
+</section>
+
+<section class="slide">
+<p class="kick">同一個地方，三隻眼睛</p>
+<h2 style="margin-bottom:20px">宇宙懸崖：拖曳中間的線比比看</h2>
+<div class="pick" role="group" aria-label="選擇要比較的兩台">
+<button data-l="hubble" data-r="webb" aria-pressed="true">哈伯 ⇆ 韋伯</button>
+<button data-l="hubble" data-r="roman" aria-pressed="false">哈伯 ⇆ 羅曼</button>
+<button data-l="roman" data-r="webb" aria-pressed="false">羅曼 ⇆ 韋伯</button>
+</div>
+<div class="cmp" id="cmp">
+<img id="cmpR" src="img/cmp-webb.jpg" alt="右邊的望遠鏡拍的宇宙懸崖">
+<img id="cmpL" src="img/cmp-hubble.jpg" alt="左邊的望遠鏡拍的宇宙懸崖" class="top">
+<div class="handle"><span>⇆</span></div>
+<span class="side l" id="lbL"></span><span class="side r" id="lbR"></span>
+</div>
+<p class="note" style="margin-top:22px;font-size:30px">哈伯看可見光，灰塵擋住了很多星星；韋伯和羅曼看紅外線，穿過灰塵看到更多星星。韋伯鏡子最大，細節最清楚；羅曼則是一次連周圍一大片都拍下來。</p>
+<p style="font-size:22px;margin-top:8px">影像：NASA、ESA、CSA、STScI、Hubble Heritage Team、Caltech/IPAC</p>
+</section>
+
+<section class="slide">
+<p class="kick">整理一下</p>
+<h2>三隻眼睛，各有專長</h2>
+<table>
+<thead><tr><th></th><th>哈伯</th><th>韋伯</th><th>羅曼</th></tr></thead>
+<tbody>
+<tr><th>發射</th><td>1990 年</td><td>2021 年</td><td>2026 年</td></tr>
+<tr><th>主鏡</th><td>2.4 公尺</td><td>6.5 公尺</td><td>2.4 公尺</td></tr>
+<tr><th>在哪裡</th><td>地球上空 540 公里</td><td>150 萬公里外</td><td>150 萬公里外</td></tr>
+<tr><th>看什麼光</th><td>眼睛看得到的光</td><td>紅外線</td><td>紅外線</td></tr>
+<tr><th>最厲害的</th><td>最資深、看得清楚</td><td>看得最深、最遠</td><td>視野最大、拍得最快</td></tr>
+</tbody></table>
+</section>
+
+<section class="slide alt story">
+<p class="kick b">羅曼是誰？①</p>
+<h2>11 歲的天文社社長</h2>
+<div class="split" style="grid-template-columns:1fr 1fr">
+<div class="tx" style="justify-content:flex-start">
+<p class="big" style="font-size:46px">小時候，媽媽常在晚上帶她散步，<br>指給她看星座和極光。</p>
+<p class="note">11 歲時她住在美國內華達州的沙漠小城，那裡天空很暗、星星很多。她找了鄰居的女生組成<b style="color:var(--gold)">天文社</b>，每個禮拜在自家後院聚會、認星座。</p>
+</div>
+<div class="tx" style="align-items:center"><figure style="margin:0;width:520px"><img src="img/nancy.jpg" alt="南希・葛蕾絲・羅曼的照片，戴著眼鏡微笑，旁邊有一個望遠鏡模型" style="height:610px;object-fit:cover;object-position:center top"><p style="font-size:34px;color:var(--ink);line-height:1.5;margin-top:20px;text-align:center">她的社團，就跟你們現在的天文社一樣。</p></figure></div>
+</div>
+</section>
+
+<section class="slide story">
+<p class="kick b">羅曼是誰？②</p>
+<h2>「女生不能當科學家」</h2>
+<div style="display:grid;grid-template-columns:1fr 500px;gap:64px;flex:1;min-height:0">
+<div><p class="big" style="font-size:38px;font-weight:700">高中時，她想多選一年數學、少上一年拉丁文。輔導老師瞧不起地說：</p>
+<p style="font-size:62px;font-weight:900;color:var(--gold);line-height:1.3;margin:36px 0">「哪有淑女選數學，不選拉丁文的？」</p>
+<p class="note" style="font-size:32px">一路上一直有人告訴她「女生不能當科學家」。到了大學，才第一次有老師鼓勵她。她沒有放棄，後來拿到了天文學博士。</p></div>
+<figure style="margin:0;align-self:start"><img src="img/nancy-young.jpg" alt="年輕的南希・羅曼站在天文台的大型望遠鏡旁邊" style="height:640px;object-fit:cover"><p class="cap">年輕時的南希，在天文台的大望遠鏡旁</p></figure>
+</div>
+</section>
+
+<section class="slide alt story">
+<p class="kick b">羅曼是誰？③</p>
+<h2>「我可以！」</h2>
+<div style="display:grid;grid-template-columns:1fr 820px;gap:56px;flex:1;min-height:0">
+<div><p class="big" style="font-size:40px">1959 年 NASA 剛成立，有人問她：<br>「你認識誰想來規劃『太空天文』嗎？」</p>
+<p style="font-size:56px;font-weight:900;color:var(--blue);margin:28px 0">她說：「我自己來。」</p>
+<p class="note" style="font-size:30px">她成為 NASA <b style="color:var(--gold)">第一位天文主管</b>，也是 NASA 第一位女性主管。當時大家覺得太空望遠鏡太貴、太難，她花了很多年向科學家和政府說明為什麼需要它。後來哈伯終於升空，同事都叫她<b style="color:var(--gold)">「哈伯之母」</b>。</p></div>
+<figure style="margin:0;align-self:start"><img src="img/nancy-hubble.jpg" alt="年長的南希・羅曼站在一個大型哈伯太空望遠鏡模型旁邊" style="height:auto;aspect-ratio:543/303"><p class="cap">2017 年，92 歲的南希和 1/6 比例的哈伯模型合影（NASA）</p></figure>
+</div>
+</section>
+
+<section class="slide story">
+<p class="kick b">羅曼是誰？④</p>
+<h2>一台望遠鏡，用她的名字</h2>
+<div class="tl">
+<div><b class="n">1925</b>出生</div>
+<div><b class="n">11 歲</b>組天文社</div>
+<div><b class="n">1959</b>進入 NASA</div>
+<div><b class="n">1990</b>哈伯升空</div>
+<div><b class="n">2018</b>93 歲過世</div>
+<div class="hl"><b class="n">2026</b>羅曼望遠鏡升空</div>
+</div>
+<p class="note" style="margin-top:auto">她過世後，NASA 把新一代望遠鏡取名「羅曼」。<br>這個禮拜，它拍的第一批照片公布了。</p>
+<p style="font-size:52px;font-weight:900;color:var(--gold);margin-top:44px">想一想：如果有台望遠鏡用你的名字命名，你希望它去看什麼？</p>
+</section>
+
+<section class="slide" style="background:#000">
+<img src="img/roman-carina.jpg" alt="羅曼拍的船底座星雲複合體" style="position:absolute;inset:0;border-radius:0;object-fit:cover">
+<div style="position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(0deg,rgba(3,5,13,.95),transparent)"></div>
+<div style="position:relative;margin-top:auto">
+<p class="kick">2026 年 12 月 7 日公布・羅曼的第一批照片</p>
+<h2 style="margin-bottom:24px">船底座星雲，離我們 8500 光年</h2>
+<div style="display:flex;gap:80px">
+<div><div class="num n g">13 億</div><p style="font-size:28px">像素，約 100 張手機照片</p></div>
+<div><div class="num n g">250 萬</div><p style="font-size:28px">顆星星在同一張照片</p></div>
+<div><div class="num n g">9 小時</div><p style="font-size:28px">就拍完</p></div>
+</div>
+</div>
+</section>
+
+<section class="slide alt">
+<p class="kick">跟車城有什麼關係？</p>
+<h2>船底座，就在南十字座隔壁</h2>
+<p class="big">我們的天文台叫「南十字」，<br>船底座星雲就在南十字座旁邊。</p>
+<p class="note" style="margin-top:56px">台灣很多地方看不到它，但在車城，<b style="color:var(--gold)">三、四月晚上九點左右</b>往南方海面低空看，<br>就能找到這片天空。它只爬到地平線上約 8 度，要找南邊沒有遮擋的地方。</p>
+</section>
+
+<section class="slide">
+<p class="kick b">先搞懂一件事</p>
+<h2>「像素」是什麼？</h2>
+<div class="row3 px">
+<figure><img src="img/px1.jpg" alt="羅曼拍的船底座星雲全圖，右上角用金框標出要放大的地方"><div><h3>① 整張照片</h3><p class="cap">看起來很順、很細</p></div></figure>
+<figure><img src="img/px2.png" alt="把金框放大後，開始看得到一點一點的方塊"><div><h3>② 放大</h3><p class="cap">開始看到一點一點的方塊</p></div></figure>
+<figure><img src="img/px3.png" alt="再放大到只剩 16 乘 10 格，每一格都是一種顏色的方塊"><div><h3>③ 再放大</h3><p class="cap">每一格只有一種顏色</p></div></figure>
+</div>
+<p class="note" style="margin-top:32px">照片其實是由很多很小的彩色方格拼成的，每一個小方格就叫做<b style="color:var(--gold)">「像素」（pixel）</b>。</p>
+</section>
+
+<section class="slide alt">
+<p class="kick">13 億個像素有多少？</p>
+<div class="split">
+<div class="ph"><img src="img/px4.png" alt="16 乘 10 個像素方格，其中一格用金框圈起來"><p class="cap">你認領的，就是 13 億格裡的其中一格</p></div>
+<div class="tx">
+<div class="card frag"><div class="num n g">100<small>張</small></div><div class="lab">手機照片（約 1200 萬像素）拼起來才這麼多</div></div>
+<div class="card frag"><div class="num n g">157<small>台</small></div><div class="lab">4K 電視排在一起，才能一格不漏地顯示整張照片</div></div>
+<div class="card frag"><div class="num n g">18<small>座足球場</small></div><div class="lab">如果每個像素印成 1 公分的小方塊，可以鋪滿這麼大</div></div>
+</div>
+</div>
+</section>
+
+<section class="slide goldbg">
+<h2>認領你的像素</h2>
+<p style="font-size:36px;margin-bottom:56px;max-width:1500px">NASA 讓大家在這張 13 億像素的照片裡認領一個像素，拿到印著編號的證書。已經有超過 140 萬人認領。</p>
+<div class="steps">
+<div class="step"><span class="n">1</span>打開 NASA 的 Adopt a Pixel 頁面</div>
+<div class="step"><span class="n">2</span>填名字和自己的 email（一個 email 只能領一個）</div>
+<div class="step"><span class="n">3</span>把像素編號抄在紙上</div>
+<div class="step"><span class="n">4</span>到查看頁面輸入編號，找到你的像素</div>
+</div>
+</section>
+
+<section class="slide" style="justify-content:center;align-items:center;text-align:center">
+<p class="kick">最後一個問題</p>
+<h1 style="font-size:110px">你的像素裡，會有什麼？</h1>
+<p style="font-size:44px">一顆星？一團氣體？還是一片黑？</p>
+</section>
+
+</div>
+<div class="bar" id="bar"></div>
+<nav class="hud" aria-label="簡報控制">
+<button id="prev" aria-label="上一頁">←</button><span id="cnt"></span><button id="next" aria-label="下一頁">→</button><button id="fs">全螢幕</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+{
+const stage=document.getElementById('stage'),slides=[...stage.querySelectorAll('.slide')];
+let cur=0,sc=1;
+const fit=()=>{sc=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${sc}) translate(-50%,-50%)`;stage.style.transformOrigin='0 0';stage.style.left='50%';stage.style.top='50%';stage.style.transform=`translate(-50%,-50%) scale(${sc})`;stage.style.transformOrigin='center';g3&&g3.resize()};
+let g3=null;
+const frags=i=>[...slides[i].querySelectorAll('.frag')];
+function next(){if(slides[cur]===zS&&zs<3){setZ(zs+1);return}const f=frags(cur).find(e=>!e.classList.contains('shown'));if(f){f.classList.add('shown');return}go(cur+1,true)}
+function prev(){if(slides[cur]===zS&&zs>0){setZ(zs-1);return}const f=frags(cur).filter(e=>e.classList.contains('shown')).pop();if(f){f.classList.remove('shown');return}go(cur-1,false)}
+function go(i,fwd){const was=cur;cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
+if(cur!==was||fwd!==undefined)frags(cur).forEach(e=>e.classList.toggle('shown',fwd===false));
+if(slides[cur]===zS&&cur!==was)requestAnimationFrame(()=>setZ(fwd===false?3:0,true));
+document.getElementById('cnt').textContent=`${cur+1} / ${slides.length}`;document.getElementById('bar').style.width=`${(cur+1)/slides.length*100}%`;
+try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}
+const v=slides[cur].querySelector('.view');g3&&g3.show(v)}
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button,input'))if(e.key===' '||e.key==='Enter')return;if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);else if(e.key==='f'||e.key==='F')fsT()});
+document.getElementById('prev').onclick=prev;document.getElementById('next').onclick=next;
+const fsT=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.getElementById('fs').onclick=fsT;
+let tx=null;stage.addEventListener('touchstart',e=>{if(!e.target.closest('.view'))tx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>60)(d<0?next:prev)()});
+stage.addEventListener('touchstart',e=>{if(e.target.closest('.cmp'))tx=null},{passive:true});
+addEventListener('resize',fit);
+/* zoom slide */
+const zS=document.getElementById('zoomS'),zw=document.getElementById('zw'),zv=document.getElementById('zv');let zs=0;
+const ZT=['羅曼一次拍下的範圍','放大：羅曼拍的宇宙懸崖','同一個地方，換成韋伯拍的','同一個地方，換成哈伯拍的'];
+const ZN=['整張都是羅曼一次拍的（3 個視野拼起來）。金框是韋伯拍的範圍，藍框是哈伯拍的範圍：只是中間一小塊！','放大到金框裡：這是羅曼拍的懸崖。它看紅外線，灰塵擋不住星星。','韋伯的鏡子最大，細節最清楚，但它只拍了金框這一小塊。','哈伯看可見光，灰塵把後面的星星擋住了，天空看起來是藍色的。'];
+const ZOV=[null,'R','W','H'];
+const zbox=(()=>{const xs=[2577.7,3300.7,3496.4,2773.4,2587.8,3337.1,3437.1,2687.8],ys=[2622.8,2284.9,2703.6,3041.5,2536.0,2358.2,2779.6,2957.4];return[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]})();
+function zfit(instant){const vw=zv.clientWidth,vh=zv.clientHeight;if(!vw)return;let[x0,y0,x1,y1]=zs===0?[0,0,6000,3731]:zbox;const pw=(x1-x0)*.06,ph=(y1-y0)*.06;if(zs)x0-=pw,x1+=pw,y0-=ph,y1+=ph;
+const k=Math.min(vw/(x1-x0),vh/(y1-y0)),tx=(vw-(x1-x0)*k)/2-x0*k,ty=(vh-(y1-y0)*k)/2-y0*k;
+zw.classList.toggle('now',!!instant);zw.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;if(instant)void zw.offsetWidth}
+function setZ(n,instant){zs=n;zfit(instant);zw.querySelectorAll('.ov').forEach(o=>o.classList.toggle('on',o.dataset.k===ZOV[n]));
+document.getElementById('zt').textContent=ZT[n];document.getElementById('zring').style.opacity=n?0:1;document.getElementById('zn').textContent=ZN[n];
+zS.querySelectorAll('.zsteps button').forEach(b=>b.classList.toggle('cur',+b.dataset.z===n))}
+zS.querySelectorAll('.zsteps button').forEach(b=>b.addEventListener('click',()=>setZ(+b.dataset.z)));
+addEventListener('resize',()=>zfit(true));
+
+{const c=document.getElementById('cmp');let drag=false;const set=e=>{const r=c.getBoundingClientRect();const x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));c.style.setProperty('--x',(x*100).toFixed(2)+'%')};
+c.addEventListener('pointerdown',e=>{drag=true;c.setPointerCapture(e.pointerId);set(e)});c.addEventListener('pointermove',e=>{if(drag)set(e)});c.addEventListener('pointerup',()=>drag=false);c.addEventListener('pointercancel',()=>drag=false);
+const LB={hubble:['哈伯・2008・可見光','#5BC0EB'],webb:['韋伯・2022・紅外線','#E8B44A'],roman:['羅曼・2026・紅外線','#C9B6FF']};
+const pick=(l,r)=>{document.getElementById('cmpL').src='img/cmp-'+l+'.jpg';document.getElementById('cmpR').src='img/cmp-'+r+'.jpg';
+for(const[id,k]of[['lbL',l],['lbR',r]]){const e=document.getElementById(id);e.textContent=LB[k][0];e.style.color=LB[k][1]}c.style.setProperty('--x','50%')};
+document.querySelectorAll('.pick button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));pick(b.dataset.l,b.dataset.r)}));pick('hubble','webb')}
+
+/* ---------- 3D ---------- */
+try{
+if(!window.THREE||!THREE.OrbitControls)throw 0;
+const T=THREE,R=new T.WebGLRenderer({antialias:true});
+R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+const S=new T.Scene(),pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;
+const cam=new T.PerspectiveCamera(36,16/9,.1,3000),ctl=new T.OrbitControls(cam,R.domElement);
+ctl.enableDamping=true;ctl.autoRotate=!matchMedia('(prefers-reduced-motion:reduce)').matches;ctl.autoRotateSpeed=.7;ctl.maxPolarAngle=Math.PI*.64;ctl.minDistance=4;ctl.maxDistance=140;
+ctl.addEventListener('start',()=>ctl.autoRotate=false);
+S.add(new T.HemisphereLight(0xdfe8ff,0x1a1f3a,.35));
+const sun=new T.DirectionalLight(0xfff2dc,0.9);sun.position.set(14,20,12);S.add(sun);
+const rim=new T.DirectionalLight(0x7fb8ff,.9);rim.position.set(-16,6,-14);S.add(rim);
+{const g=new T.BufferGeometry(),p=[];for(let i=0;i<2200;i++){const u=Math.random()*2-1,a=Math.random()*6.283,s=Math.sqrt(1-u*u);p.push(900*s*Math.cos(a),900*u,900*s*Math.sin(a))}
+g.setAttribute('position',new T.Float32BufferAttribute(p,3));S.add(new T.Points(g,new T.PointsMaterial({color:0xffffff,size:1.6,sizeAttenuation:false})))}
+S.add(new T.GridHelper(90,90,0x34408a,0x161d48));
+
+// 貼圖：太陽能電池格紋、皺鋁箔、金箔
+const tex=(w,h,f,rx=1,ry=1)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t};
+const cells=tex(256,256,(x,w,h)=>{x.fillStyle='#0d1d4a';x.fillRect(0,0,w,h);for(let i=0;i<8;i++)for(let j=0;j<8;j++){const g=x.createLinearGradient(i*32,j*32,i*32+32,j*32+32);g.addColorStop(0,'#1e3f8f');g.addColorStop(1,'#122a66');x.fillStyle=g;x.fillRect(i*32+2,j*32+2,28,28)}x.strokeStyle='#8a94a8';x.lineWidth=3;x.strokeRect(0,0,w,h)},2,6);
+const crinkle=(base,hi,lo)=>tex(512,512,(x,w,h)=>{x.fillStyle=base;x.fillRect(0,0,w,h);for(let i=0;i<900;i++){x.fillStyle=Math.random()<.5?hi:lo;x.globalAlpha=Math.random()*.35;x.beginPath();const px=Math.random()*w,py=Math.random()*h;x.moveTo(px,py);for(let k=0;k<3;k++)x.lineTo(px+(Math.random()-.5)*60,py+(Math.random()-.5)*60);x.fill()}x.globalAlpha=1},2,1);
+const foilT=crinkle('#c2c7d0','#ffffff','#7d8594'),goldT=crinkle('#c99a3c','#ffe08a','#7a5414'),aftT=tex(512,256,(x,w,h)=>{x.fillStyle='#9aa1ad';x.fillRect(0,0,w,h);x.strokeStyle='#5d6470';x.lineWidth=4;for(let i=0;i<=8;i++){x.beginPath();x.moveTo(i*w/8,0);x.lineTo(i*w/8,h);x.stroke()}x.fillStyle='#6e7582';for(let i=0;i<8;i++)x.fillRect(i*w/8+16,h*.35,w/8-32,h*.3)},1,1);
+const M=(o)=>new T.MeshStandardMaterial(Object.assign({envMapIntensity:.4},o));
+const foil=M({map:foilT,metalness:.85,roughness:.38,envMapIntensity:.6}),aft=M({map:aftT,metalness:.7,roughness:.45,envMapIntensity:.5}),
+goldF=M({map:goldT,metalness:.9,roughness:.35,envMapIntensity:.8}),mirror=M({color:0xF0BD50,metalness:1,roughness:.12,emissive:0x3a2603,envMapIntensity:1.1}),
+dark=M({color:0x1b1f2c,metalness:.3,roughness:.7}),grey=M({color:0x6b7282,metalness:.6,roughness:.45}),panel=M({map:cells,metalness:.3,roughness:.45,envMapIntensity:.25}),
+back=M({color:0x8a909c,metalness:.5,roughness:.5}),black=M({color:0x030406,roughness:1,envMapIntensity:0}),white=M({color:0xe6e8ee,metalness:.1,roughness:.5});
+const shM=[0x9c7cc4,0x8e6eb8,0x8062ac,0x7356a0,0x664a94].map(c=>{const m=M({color:c,metalness:.15,roughness:.75,envMapIntensity:.12});m.side=T.DoubleSide;return m});
+foil.side=T.DoubleSide;
+const mesh=(g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);return o};
+const rod=(a,b,r,m)=>{const A=new T.Vector3(...a),B=new T.Vector3(...b),o=mesh(new T.CylinderGeometry(r,r,A.distanceTo(B),10),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),B.clone().sub(A).normalize());return o};
+const ring=(r,t,m,x)=>{const o=mesh(new T.TorusGeometry(r,t,8,64),m,x,0,0);o.rotation.y=Math.PI/2;return o};
+const dish=(r,m)=>{const g=new T.Group(),d=mesh(new T.SphereGeometry(r,32,12,0,6.283,0,1.05),m);d.rotation.x=Math.PI;d.position.y=r;g.add(d);return g};
+const solar=(w,l)=>{const g=new T.Group();const f=new T.BoxGeometry(w,.06,l);const p=mesh(f,[back,back,panel,back,back,back]);g.add(p);g.add(mesh(new T.BoxGeometry(w+.1,.08,.08),grey,0,0,l/2),mesh(new T.BoxGeometry(w+.1,.08,.08),grey,0,0,-l/2));return g};
+
+function hubble(){const g=new T.Group(),b=new T.Group();b.position.y=4.2;g.add(b);
+const cyl=(r,l,m,x,o)=>{const c=mesh(new T.CylinderGeometry(r,r,l,64,1,!!o),m,x,0,0);c.rotation.z=Math.PI/2;return c};
+b.add(cyl(2.15,3.4,aft,-4.9));
+b.add(mesh(new T.CircleGeometry(2.15,64),dark,-6.6,0,0)).children;
+const bulk=b.children[b.children.length-1];bulk.rotation.y=-Math.PI/2;
+b.add(cyl(2.1,3.2,foil,-1.6));
+b.add(cyl(2.0,6.6,foil,3.3,true));
+b.add(ring(2.16,.05,grey,-3.2),ring(2.11,.05,grey,0),ring(2.02,.04,grey,2.6),ring(2.02,.06,grey,6.6));
+const hole=mesh(new T.CircleGeometry(1.98,64),black,6.4,0,0);hole.rotation.y=Math.PI/2;b.add(hole);
+const pv=new T.Group();pv.position.set(6.6,2.0,0);const door=mesh(new T.CylinderGeometry(2.0,2.0,.1,64),foil,0,-2.0,0);door.rotation.z=Math.PI/2;pv.add(door);pv.rotation.z=1.75;b.add(pv);
+for(const s of[1,-1]){b.add(rod([-1.6,0,s*2.1],[-1.6,0,s*10.2],.07,grey));
+for(const k of[0,1]){const p=solar(2.6,3.5);p.position.set(-1.6,0,s*(3.3+k*3.65+1.75));p.rotation.z=.12*s;b.add(p)}
+b.add(rod([0.6,s*2.1,0],[0.6,s*5.2,0],.06,grey));const d=dish(.68,white);d.position.set(.6,s*5.2,0);d.rotation.x=s>0?0:Math.PI;b.add(d)}
+return g}
+
+function webb(){const g=new T.Group();
+const sh=new T.Shape([[-7.1,-5.8],[0,-10.6],[7.1,-5.8],[7.1,5.8],[0,10.6],[-7.1,5.8]].map(p=>new T.Vector2(...p)));
+for(let i=0;i<5;i++){const m=mesh(new T.ShapeGeometry(sh),shM[i],0,3.4-i*.3,0);m.rotation.x=-Math.PI/2;m.scale.set(1-i*.035,1-i*.025,1);g.add(m)}
+for(const s of[1,-1])g.add(rod([0,2.2,s*10.4],[0,3.5,s*10.4],.06,grey),rod([0,2.3,0],[0,2.3,s*10.3],.05,grey));
+g.add(mesh(new T.BoxGeometry(2.8,1.4,2.8),goldF,0,1.35,-4));
+const sp=solar(2.4,5.2);sp.position.set(0,.65,-8.2);sp.rotation.x=.25;g.add(sp);
+const hg=dish(.5,white);hg.position.set(1.2,.05,-3);g.add(hg);
+const flap=mesh(new T.BoxGeometry(2.4,.05,1.6),dark,0,3.6,-11.2);flap.rotation.x=-.4;g.add(flap);
+g.add(rod([0,2,-3.6],[0,5.4,-2.6],.22,grey));
+const mg=new T.Group();mg.position.set(0,8.9,-2.4);mg.rotation.x=-.12;g.add(mg);
+const Rh=.762,hx=new T.CylinderGeometry(Rh*.975,Rh*.975,.08,6);hx.rotateX(Math.PI/2);hx.rotateZ(Math.PI/6);
+const hb=new T.CylinderGeometry(Rh*.93,Rh*.93,.25,6);hb.rotateX(Math.PI/2);hb.rotateZ(Math.PI/6);
+for(let q=-2;q<=2;q++)for(let r=-2;r<=2;r++){const s=-q-r,d=Math.max(Math.abs(q),Math.abs(r),Math.abs(s));if(d<1||d>2)continue;
+const x=Rh*1.5*q,y=Rh*Math.sqrt(3)*(r+q/2),z=.03*(x*x+y*y);const seg=mesh(hx,mirror,x,y,z);seg.lookAt(0,0,30);mg.add(seg);mg.add(mesh(hb,dark,x,y,z-.17))}
+mg.add(mesh(new T.BoxGeometry(5.2,6.4,.5),dark,0,0,-.55));
+mg.add(mesh(new T.BoxGeometry(2,2.4,1.8),goldF,0,-.6,-1.6));
+const sec=mesh(new T.CylinderGeometry(.37,.37,.14,6),mirror,0,0,7.2);sec.rotation.x=Math.PI/2;mg.add(sec);
+for(const p of[[-2.4,-2.2,.4],[2.4,-2.2,.4],[0,3.2,.4]])mg.add(rod(p,[0,0,7.05],.045,dark));
+return g}
+
+function roman(){const g=new T.Group();
+g.add(mesh(new T.CylinderGeometry(2.2,2.2,1.8,6),goldF,0,1.5,0));
+g.add(mesh(new T.CylinderGeometry(2.0,2.0,1.5,6),dark,0,3.15,0));
+const tg=new T.CylinderGeometry(1.55,1.55,7.4,64,1,true),pos=tg.attributes.position;
+for(let i=0;i<pos.count;i++){if(pos.getY(i)>0)pos.setY(i,pos.getY(i)+.75*pos.getZ(i)/1.55)}tg.computeVertexNormals();
+g.add(mesh(tg,foil,0,7.6,0));
+const hole=mesh(new T.CircleGeometry(1.5,64),black,0,6,0);hole.rotation.x=-Math.PI/2;g.add(hole);
+g.add(ring(1.57,.05,grey,0).rotateZ(0));
+for(const y of[4.6,6.2])g.add(Object.assign(mesh(new T.TorusGeometry(1.57,.05,8,64),grey,0,y,0),{}).rotateX(Math.PI/2));
+const pv=new T.Group();pv.position.set(0,11.3-.75,-1.55);const cv=mesh(new T.CircleGeometry(1.55,64),foil,0,0,1.55);cv.rotation.x=-Math.PI/2;pv.add(cv);pv.rotation.x=-1.7;g.add(pv);
+for(const a of[-.8,0,.8]){const p=solar(2.5,6.6);p.rotation.set(Math.PI/2,0,0);const h=new T.Group();h.add(p);h.position.set(2.75*Math.sin(a),5.6,2.75*Math.cos(a));h.rotation.y=a;g.add(h)}
+const d=dish(.6,white);d.position.set(0,1.2,-2.6);d.rotation.x=-Math.PI/2;g.add(d);g.add(rod([0,1.2,-2],[0,1.2,-2.6],.06,grey));
+return g}
+
+function kid(){const g=new T.Group(),o=M({color:0xF07A1A,roughness:.8,emissive:0x3a1600,envMapIntensity:.1});
+g.add(mesh(new T.CylinderGeometry(.09,.08,.65,12),o,-.1,.33,0),mesh(new T.CylinderGeometry(.09,.08,.65,12),o,.1,.33,0),mesh(new T.CylinderGeometry(.2,.17,.5,16),o,0,.9,0),mesh(new T.SphereGeometry(.16,20,16),o,0,1.3,0));
+g.add(rod([-.22,1.1,0],[-.4,.75,0],.06,o),rod([.22,1.1,0],[.4,.75,0],.06,o));return g}
+
+const H=hubble(),W=webb(),Ro=roman(),K=kid();S.add(H,W,Ro,K);
+// NASA 官方模型（NASA 3D Resources），載入成功就換掉簡化版
+if(T.GLTFLoader){const L=new T.GLTFLoader();
+const get=(n,cb)=>{const sc=document.createElement('script');sc.src='models/'+n+'.js';sc.onload=()=>{try{const t=atob(window.__glb[n]),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);delete window.__glb[n];L.parse(u.buffer,'',cb,()=>{})}catch(e){}};document.body.append(sc)};
+const prep=(grp,file,len,rot,base)=>get(file,gl=>{const sc0=gl.scene;sc0.rotation.set(...rot);const w=new T.Group();w.add(sc0);w.updateMatrixWorld(true);
+let b=new T.Box3().setFromObject(w),z=b.getSize(new T.Vector3());w.scale.setScalar(len/Math.max(z.x,z.y,z.z));w.updateMatrixWorld(true);
+b=new T.Box3().setFromObject(w);const c=b.getCenter(new T.Vector3());w.position.set(-c.x,base-b.min.y,-c.z);
+sc0.traverse(o=>{if(o.isMesh&&o.material){o.material.envMapIntensity=.7}});
+grp.clear();grp.add(w)});
+prep(H,'hubble',13.2,[Math.PI/2,0,0],0.4);
+prep(W,'webb',21.2,[0,0,0],0);
+prep(Ro,'roman',12.7,[0,0,-Math.PI/2],0);}
+const MODES={hubble:{p:{H:0},k:[5,5],t:[0,6,0],d:32},webb:{p:{W:0},k:[5,10],t:[0,5.5,-1],d:36},roman:{p:{Ro:0},k:[4.5,3],t:[0,6.3,0],d:27},all:{p:{H:-20,W:0,Ro:18},k:[4,12],t:[0,5,0],d:62}};
+const ref={H,W,Ro};let on=false,cur3=null;
+function set(m){const c=MODES[m];for(const k in ref){ref[k].visible=k in c.p;if(k in c.p)ref[k].position.set(c.p[k],0,0)}
+K.position.set(c.k[0],0,c.k[1]);ctl.target.set(...c.t);const dir=new T.Vector3(1,.42,1.25).normalize();cam.position.copy(ctl.target).add(dir.multiplyScalar(c.d));ctl.autoRotate=!matchMedia('(prefers-reduced-motion:reduce)').matches;ctl.update()}
+g3={show(v){if(!v){on=false;return}if(cur3!==v){v.prepend(R.domElement);cur3=v;set(v.dataset.m)}on=true;this.resize()},
+resize(){if(!cur3)return;const w=cur3.clientWidth,h=cur3.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio*sc,2));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}};
+R.setAnimationLoop(()=>{if(!on)return;ctl.update();R.render(S,cam)});
+}catch(e){document.querySelectorAll('.view').forEach(v=>{const d=document.createElement('p');d.textContent='3D 模型需要網路和支援 WebGL 的瀏覽器，這台電腦目前載入不了。';d.style.cssText='position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:60px';v.append(d)})}
+
+fit();const h=parseInt((location.hash||'').replace('#s',''));go(h>0?h-1:0);
+}
+</script>
+</body>
+</html>
