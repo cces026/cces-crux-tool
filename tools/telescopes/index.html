@@ -193,7 +193,7 @@ tbody th{color:var(--mute);font-weight:400}
 <div class="card"><div class="num n">100<small>倍</small></div><div class="lab">一張照片的天空面積是哈伯的 100 倍</div></div>
 <div class="card"><div class="num n">1000<small>倍</small></div><div class="lab">掃描天空約快 1000 倍</div></div>
 </div>
-<p class="note">哈伯像拿放大鏡看一小格；羅曼像換成超廣角鏡頭，一樣清楚，卻一次拍下一大片天空。</p>
+<p class="note">哈伯像拿放大鏡看一小格；羅曼像換成超廣角鏡頭，一樣清楚，但每拍一張就涵蓋一大片天空。</p>
 </div>
 </div>
 </section>
@@ -219,12 +219,12 @@ tbody th{color:var(--mute);font-weight:400}
 <div class="row3">
 <figure><img src="img/hubble-pillars.jpg" alt="哈伯拍的老鷹星雲創生之柱"><div><h3>哈伯：創生之柱</h3><p class="cap">老鷹星雲裡正在長出星星的氣體柱</p></div></figure>
 <figure><img src="img/webb-cliffs.jpg" alt="韋伯拍的船底座星雲宇宙懸崖"><div><h3 style="color:var(--gold)">韋伯：宇宙懸崖</h3><p class="cap">船底座星雲的一小角，用紅外線拍</p></div></figure>
-<figure><img src="img/roman-carina.jpg" alt="羅曼拍的船底座星雲複合體"><div><h3 style="color:var(--blue)">羅曼：船底座一大片</h3><p class="cap">同一片星雲，羅曼一次拍下一大片</p></div></figure>
+<figure><img src="img/roman-carina.jpg" alt="羅曼拍的船底座星雲複合體"><div><h3 style="color:var(--blue)">羅曼：船底座一大片</h3><p class="cap">同一片星雲，羅曼拍 3 個位置就拼出一大片</p></div></figure>
 </div>
 </section>
 <section class="slide alt" id="zoomS">
 <p class="kick b">放大來看：三台拍的範圍差多少？</p>
-<h2 id="zt" style="margin-bottom:20px">羅曼一次拍下的範圍</h2>
+<h2 id="zt" style="margin-bottom:20px">羅曼拍下的範圍</h2>
 <div class="zv" id="zv">
 <div class="zw" id="zw">
 <img class="zbase" src="img/zoom-roman-full.jpg" alt="羅曼拍的整片船底座星雲">
@@ -255,7 +255,7 @@ tbody th{color:var(--mute);font-weight:400}
 <div class="handle"><span>⇆</span></div>
 <span class="side l" id="lbL"></span><span class="side r" id="lbR"></span>
 </div>
-<p class="note" style="margin-top:22px;font-size:30px">哈伯看可見光，灰塵擋住了很多星星；韋伯和羅曼看紅外線，穿過灰塵看到更多星星。韋伯鏡子最大，細節最清楚；羅曼則是一次連周圍一大片都拍下來。</p>
+<p class="note" style="margin-top:22px;font-size:30px">哈伯看可見光，灰塵擋住了很多星星；韋伯和羅曼看紅外線，穿過灰塵看到更多星星。韋伯鏡子最大，細節最清楚；羅曼則是把周圍一大片都拍了下來。</p>
 <p style="font-size:22px;margin-top:8px">影像：NASA、ESA、CSA、STScI、Hubble Heritage Team、Caltech/IPAC</p>
 </section>
 
@@ -418,8 +418,8 @@ stage.addEventListener('touchstart',e=>{if(e.target.closest('.cmp'))tx=null},{pa
 addEventListener('resize',fit);
 /* zoom slide */
 const zS=document.getElementById('zoomS'),zw=document.getElementById('zw'),zv=document.getElementById('zv');let zs=0;
-const ZT=['羅曼一次拍下的範圍','放大：羅曼拍的宇宙懸崖','同一個地方，換成韋伯拍的','同一個地方，換成哈伯拍的'];
-const ZN=['整張都是羅曼一次拍的（3 個視野拼起來）。金框是韋伯拍的範圍，藍框是哈伯拍的範圍：只是中間一小塊！','放大到金框附近：這還是羅曼那一張大照片，只是放大了。它看紅外線，灰塵擋不住星星。','韋伯的鏡子最大，細節最清楚，但它只拍了金框這一小塊。','哈伯看可見光，灰塵把後面的星星擋住了，天空看起來是藍色的。'];
+const ZT=['羅曼拍下的範圍','放大：羅曼拍的宇宙懸崖','同一個地方，換成韋伯拍的','同一個地方，換成哈伯拍的'];
+const ZN=['整張是羅曼拍 3 個位置、花 9 小時拼起來的。金框是韋伯拍的範圍，藍框是哈伯拍的範圍：只是中間一小塊！','放大到金框附近：這還是羅曼那一張大照片，只是放大了。它看紅外線，灰塵擋不住星星。','韋伯的鏡子最大，細節最清楚，但它只拍了金框這一小塊。','哈伯看可見光，灰塵把後面的星星擋住了，天空看起來是藍色的。'];
 const ZOV=[null,'T','W','H'];
 const zbox=(()=>{const xs=[2577.7,3300.7,3496.4,2773.4,2587.8,3337.1,3437.1,2687.8],ys=[2622.8,2284.9,2703.6,3041.5,2536.0,2358.2,2779.6,2957.4];return[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]})();
 function zfit(instant){const vw=zv.clientWidth,vh=zv.clientHeight;if(!vw)return;let[x0,y0,x1,y1]=zs===0?[0,0,6000,3731]:zbox;const pw=(x1-x0)*.06,ph=(y1-y0)*.06;if(zs)x0-=pw,x1+=pw,y0-=ph,y1+=ph;
