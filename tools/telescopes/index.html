@@ -228,7 +228,7 @@ tbody th{color:var(--mute);font-weight:400}
 <div class="zv" id="zv">
 <div class="zw" id="zw">
 <img class="zbase" src="img/zoom-roman-full.jpg" alt="羅曼拍的整片船底座星雲">
-<img class="ov" data-k="R" src="img/zoom-roman-close.jpg" alt="羅曼拍的宇宙懸崖特寫" style="width:2400px;height:1350px;transform:matrix(0.312178,-0.074076,0.074076,0.312178,2587.842828,2535.959653)">
+<img class="ov" data-k="T" src="img/zoom-roman-tile.jpg" alt="羅曼大照片裡宇宙懸崖附近的原始解析度畫面" style="width:2650px;height:1050px;transform:matrix(1,0,0,1,1700,2150)">
 <img class="ov" data-k="W" src="img/zoom-webb.jpg" alt="韋伯拍的宇宙懸崖" style="width:2400px;height:1390px;transform:matrix(0.301249,-0.140809,0.140809,0.301249,2577.688498,2622.799855)">
 <img class="ov" data-k="H" src="img/zoom-hubble.jpg" alt="哈伯拍的宇宙懸崖" style="width:2400px;height:941px;transform:matrix(0.273343,-0.110914,0.110914,0.273343,2533.602751,2614.829470)">
 <svg class="zsvg" viewBox="0 0 6000 3731" aria-label="金框是韋伯拍的範圍，藍框是哈伯拍的範圍"><circle id="zring" cx="3037" cy="2663" r="520"/><polygon points="2577.7,2622.8 3300.7,2284.9 3496.4,2703.6 2773.4,3041.5" class="pw"/><polygon points="2533.6,2614.8 3189.6,2348.6 3294.0,2605.9 2638.0,2872.0" class="ph"/></svg>
@@ -419,8 +419,8 @@ addEventListener('resize',fit);
 /* zoom slide */
 const zS=document.getElementById('zoomS'),zw=document.getElementById('zw'),zv=document.getElementById('zv');let zs=0;
 const ZT=['羅曼一次拍下的範圍','放大：羅曼拍的宇宙懸崖','同一個地方，換成韋伯拍的','同一個地方，換成哈伯拍的'];
-const ZN=['整張都是羅曼一次拍的（3 個視野拼起來）。金框是韋伯拍的範圍，藍框是哈伯拍的範圍：只是中間一小塊！','放大到金框裡：這是羅曼拍的懸崖。它看紅外線，灰塵擋不住星星。','韋伯的鏡子最大，細節最清楚，但它只拍了金框這一小塊。','哈伯看可見光，灰塵把後面的星星擋住了，天空看起來是藍色的。'];
-const ZOV=[null,'R','W','H'];
+const ZN=['整張都是羅曼一次拍的（3 個視野拼起來）。金框是韋伯拍的範圍，藍框是哈伯拍的範圍：只是中間一小塊！','放大到金框附近：這還是羅曼那一張大照片，只是放大了。它看紅外線，灰塵擋不住星星。','韋伯的鏡子最大，細節最清楚，但它只拍了金框這一小塊。','哈伯看可見光，灰塵把後面的星星擋住了，天空看起來是藍色的。'];
+const ZOV=[null,'T','W','H'];
 const zbox=(()=>{const xs=[2577.7,3300.7,3496.4,2773.4,2587.8,3337.1,3437.1,2687.8],ys=[2622.8,2284.9,2703.6,3041.5,2536.0,2358.2,2779.6,2957.4];return[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]})();
 function zfit(instant){const vw=zv.clientWidth,vh=zv.clientHeight;if(!vw)return;let[x0,y0,x1,y1]=zs===0?[0,0,6000,3731]:zbox;const pw=(x1-x0)*.06,ph=(y1-y0)*.06;if(zs)x0-=pw,x1+=pw,y0-=ph,y1+=ph;
 const k=Math.min(vw/(x1-x0),vh/(y1-y0)),tx=(vw-(x1-x0)*k)/2-x0*k,ty=(vh-(y1-y0)*k)/2-y0*k;
