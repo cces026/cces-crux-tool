@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宇宙裡的聖誕樹：NGC 2264</title>
+<meta name="description" content="給國小高年級的聖誕樹星團（NGC 2264）簡報，用方向鍵一頁一頁播放：NGC 與梅西耶星表、錐狀星雲、雪花星團、三種星雲的顏色，以及從車城怎麼找到它。照片可點開放大。">
+<meta name="theme-color" content="#060a14">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* VOICE: 天文社老師在天文教室大螢幕投影，大字、一頁一個重點
+   PICTURE: ESO、哈伯、史匹哲、錢卓的真實照片，照片盡量放大，點一下可全螢幕看
+   LAYOUT: 1920×1080 舞台等比縮放，方向鍵換頁（與「太空中的三隻大眼睛」同一套操作） */
+:root{color-scheme:dark;--bg:#0b1220;--deep:#060a14;--card:#141d31;--card2:#1b2440;--line:#2a3652;--ink:#eef2f8;--mute:#a8b3c8;--gold:#f3c969;--red:#ef6f61;--blue:#8ab8ff;--green:#7ccf9e;--dk:#10131c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#020409;color:var(--ink);font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',system-ui,sans-serif;overflow:hidden}
+.n{font-family:'Space Grotesk','Noto Sans TC',sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:var(--bg);overflow:hidden}
+.slide{position:absolute;inset:0;padding:88px 110px;display:none;flex-direction:column;gap:44px;background:var(--bg)}
+.slide.on{display:flex;animation:in .45s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.dark{background:var(--deep)}
+h1{font-size:140px;font-weight:900;line-height:1.08;margin:0}
+h2{font-size:66px;font-weight:700;line-height:1.18;margin:0}
+h3{font-size:44px;font-weight:700;line-height:1.25;margin:0}
+p{font-size:34px;line-height:1.5;margin:0}
+.mute{color:var(--mute)}
+.cred{font-size:22px;color:var(--mute);line-height:1.4}
+.kick{font-size:32px;font-weight:700;color:var(--gold);letter-spacing:.12em}
+.card{background:var(--card);border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:18px}
+.dot{display:grid;grid-template-columns:22px 1fr;gap:26px;align-items:start}
+.dot i{width:22px;height:22px;border-radius:50%;margin-top:16px;background:var(--blue)}
+.list{display:flex;flex-direction:column;gap:34px}
+.badge{position:absolute;pointer-events:none;width:62px;height:62px;border-radius:50%;background:var(--gold);color:var(--dk);font:900 32px/62px 'Space Grotesk','Noto Sans TC',sans-serif;text-align:center;transform:translate(-50%,-50%);box-shadow:0 4px 16px rgba(0,0,0,.5)}
+.ring{position:absolute;pointer-events:none;border:5px solid var(--gold);border-radius:50%;transform:translate(-50%,-50%)}
+.numrow{display:grid;grid-template-columns:72px 1fr;gap:30px;align-items:start}
+.numrow b{width:62px;height:62px;border-radius:50%;background:var(--gold);color:var(--dk);font:900 32px/62px 'Space Grotesk',sans-serif;text-align:center}
+/* photos */
+figure{margin:0;position:relative}
+.ph{display:block;width:100%;height:100%;object-fit:cover;border-radius:20px;background:#000;cursor:zoom-in}
+.bleed .ph{border-radius:0}
+figure.z::after{content:"⤢ 點圖放大";position:absolute;right:16px;bottom:16px;font-size:22px;font-weight:700;color:#fff;background:rgba(6,10,20,.72);padding:6px 14px;border-radius:12px;pointer-events:none;opacity:.85}
+/* cols */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.big{font-size:96px;font-weight:700;line-height:1;color:var(--gold)}
+.unit{font-size:42px;font-weight:700}
+.stepn{font-size:96px;font-weight:700;line-height:1;color:var(--gold)}
+.tip{display:flex;gap:28px;align-items:center;background:var(--card2);border-radius:22px;padding:30px 40px}
+.tip .ic{font-size:48px}
+table{width:100%;border-collapse:collapse}
+th,td{font-size:36px;text-align:left;padding:28px 32px;border-bottom:2px solid var(--line)}
+thead th{background:var(--gold);color:var(--dk)}
+td:first-child{font-weight:700}
+/* hud */
+.hud{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;z-index:5;opacity:.35;transition:opacity .2s}
+.hud:hover,.hud:focus-within{opacity:1}
+.hud button{font:700 16px 'Noto Sans TC',sans-serif;min-width:44px;min-height:44px;border-radius:12px;border:1px solid #3a4680;background:#0d1330;color:var(--ink);cursor:pointer;padding:0 12px}
+.hud button:focus-visible{outline:3px solid var(--blue)}
+.hud span{font:600 15px 'Space Grotesk',sans-serif;color:var(--mute);min-width:56px;text-align:center}
+.bar{position:fixed;left:0;bottom:0;height:4px;background:var(--gold);z-index:5;transition:width .3s}
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:20;background:rgba(2,4,9,.96);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:zoom-out;padding:2vh 2vw}
+#lb.on{display:flex}
+#lb img{max-width:96vw;max-height:88vh;object-fit:contain;border-radius:8px}
+#lb p{font-size:clamp(14px,1.6vw,22px);color:var(--mute);text-align:center;max-width:90vw}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 封面 -->
+<section class="slide on dark" style="justify-content:center">
+  <figure class="bleed" style="position:absolute;left:760px;top:0;width:1160px;height:1080px"><img class="ph" src="img/eso-up.jpg" alt="ESO 拍攝的 NGC 2264（轉了半圈）：紅色星雲中，年輕的藍白星排成三角形的樹，樹頂是黑色的錐狀星雲" data-cap="NGC 2264（轉半圈讓樹站正）｜影像：ESO"></figure>
+  <div style="position:absolute;left:760px;top:0;width:300px;height:1080px;background:linear-gradient(90deg,var(--deep),rgba(6,10,20,0))"></div>
+  <div style="position:relative;width:760px;display:flex;flex-direction:column;gap:40px">
+    <p class="kick">南十字天文台・冬季星空</p>
+    <h1>宇宙裡的<br>聖誕樹</h1>
+    <p class="mute" style="font-size:40px">NGC 2264：麒麟座裡的星星育嬰室</p>
+  </div>
+  <p class="cred" style="position:absolute;left:110px;bottom:70px">封面影像：ESO（已轉半圈，讓樹站正）</p>
+</section>
+
+<!-- 2 NGC 與梅西耶 -->
+<section class="slide" style="justify-content:space-between">
+  <h2>NGC 是天體的「大名冊」，梅西耶的天體大多也在裡面</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px">
+    <div class="card" style="padding:52px 48px;gap:24px">
+      <div style="display:flex;align-items:baseline;gap:30px"><span class="n" style="font-size:96px;font-weight:700;color:var(--gold);line-height:1">M</span><h3>梅西耶星表</h3></div>
+      <p>法國的「彗星獵人」梅西耶，1781 年完成</p>
+      <p>收了 103 個，後人依他的筆記補到 110 個</p>
+      <p class="mute">為什麼編：記下「長得像彗星、其實不是」的模糊天體，找彗星時才不會認錯</p>
+    </div>
+    <div class="card" style="padding:52px 48px;gap:24px">
+      <div style="display:flex;align-items:baseline;gap:30px"><span class="n" style="font-size:96px;font-weight:700;color:var(--blue);line-height:1">NGC</span><h3>星雲星團新總表</h3></div>
+      <p>德瑞耳 1888 年編成，整理赫歇爾一家的觀測</p>
+      <p>收了 7,840 個，數量是梅西耶的 70 多倍</p>
+      <p class="mute">怎麼排號：依天體在天上由西往東的位置（赤經）排，所以 2264 不是「第 2264 個被發現」</p>
+    </div>
+  </div>
+  <div class="cols3">
+    <div class="card" style="padding:30px 40px;gap:8px"><p class="n" style="font-size:44px;font-weight:700">M42 = NGC 1976</p><p class="mute" style="font-size:30px">獵戶座大星雲：兩本都有</p></div>
+    <div class="card" style="padding:30px 40px;gap:8px"><p class="n" style="font-size:44px;font-weight:700">M31 = NGC 224</p><p class="mute" style="font-size:30px">仙女座星系：兩本都有</p></div>
+    <div class="card" style="padding:30px 40px;gap:8px;background:#2a2412"><p class="n" style="font-size:44px;font-weight:700;color:var(--gold)">只有 NGC 2264</p><p class="mute" style="font-size:30px">聖誕樹星團：梅西耶沒收</p></div>
+  </div>
+</section>
+
+<!-- 3 家族 -->
+<section class="slide">
+  <figure class="z" style="position:absolute;left:110px;top:90px;width:786px;height:900px">
+    <img class="ph" src="img/eso-up.jpg" alt="NGC 2264 照片（轉半圈）：上方是錐狀星雲，中間是年輕星團，下方是最亮的麒麟座 S 和狐狸毛皮星雲" data-cap="NGC 2264（轉半圈）｜影像：ESO">
+    <div class="ring" style="left:431px;top:410px;width:154px;height:154px"></div>
+    <div class="badge" style="left:561px;top:140px">1</div>
+    <div class="badge" style="left:368px;top:526px">2</div>
+    <div class="badge" style="left:540px;top:362px">3</div>
+    <div class="badge" style="left:484px;top:842px">4</div>
+    <div class="badge" style="left:109px;top:839px">5</div>
+  </figure>
+  <div style="position:absolute;left:970px;top:90px;width:840px;display:flex;flex-direction:column;gap:34px">
+    <h2>這棵「樹」，<br>其實是一整個家族</h2>
+    <div class="numrow"><b>1</b><div><h3>錐狀星雲</h3><p class="mute" style="font-size:30px">樹頂的黑色「圓錐」，是又冷又密的塵埃</p></div></div>
+    <div class="numrow"><b>2</b><div><h3>聖誕樹星團</h3><p class="mute" style="font-size:30px">排成三角形的年輕藍白星，像樹上的燈</p></div></div>
+    <div class="numrow"><b>3</b><div><h3>雪花星團</h3><p class="mute" style="font-size:30px">藏在塵埃裡的新生星群，照片裡看不到，圈起來的是大約位置</p></div></div>
+    <div class="numrow"><b>4</b><div><h3>麒麟座 S</h3><p class="mute" style="font-size:30px">最亮的一顆星，是這棵樹的「樹幹」</p></div></div>
+    <div class="numrow"><b>5</b><div><h3>狐狸毛皮星雲</h3><p class="mute" style="font-size:30px">樹下那片暗紅色、毛茸茸的雲</p></div></div>
+    <p class="cred">影像：ESO（已轉半圈）</p>
+  </div>
+</section>
+
+<!-- 4 倒過來 -->
+<section class="slide">
+  <h2>照片裡的聖誕樹，為什麼是倒的？</h2>
+  <div style="display:grid;grid-template-columns:520px 90px 520px 1fr;gap:36px;align-items:start;flex:1">
+    <div style="display:flex;flex-direction:column;gap:16px"><figure class="z" style="height:595px"><img class="ph" src="img/eso-northup.jpg" alt="NGC 2264 原始照片，北方在上：亮星麒麟座 S 在上方，錐狀星雲在下方，樹是倒的" data-cap="NGC 2264，北方朝上的原始方向｜影像：ESO"></figure><p style="font-size:30px;font-weight:700">北方朝上（天文照片的習慣）</p></div>
+    <div style="padding-top:250px;font-size:80px;color:var(--gold);text-align:center;line-height:1">➜</div>
+    <div style="display:flex;flex-direction:column;gap:16px"><figure class="z" style="height:595px"><img class="ph" src="img/eso-up.jpg" alt="同一張照片轉半圈：錐狀星雲在上，麒麟座 S 在下，樹就正了" data-cap="同一張照片轉半圈｜影像：ESO"></figure><p style="font-size:30px;font-weight:700">轉半圈，樹就正了</p></div>
+    <div class="card" style="gap:24px;padding:36px"><h3 style="color:var(--gold)">在天上也是倒的</h3><p style="font-size:31px">樹幹麒麟座 S 在北邊，樹頂的錐狀星雲在南邊。</p><p style="font-size:31px">我們面向南方看時，北邊在上面，所以這棵樹在台灣的夜空裡是「頭下腳上」。</p><p class="cred">影像：ESO</p></div>
+  </div>
+</section>
+
+<!-- 5 數字 -->
+<section class="slide" style="justify-content:space-between">
+  <h2>一棵又遠、又大、又年輕的樹</h2>
+  <div class="cols3">
+    <div class="card" style="padding:60px 48px;gap:22px"><p class="big n">2,500</p><p class="unit">光年遠</p><p class="mute">我們今晚看到的光，大約在孔子的時代就出發了</p></div>
+    <div class="card" style="padding:60px 48px;gap:22px"><p class="big n">7</p><p class="unit">光年長</p><p class="mute">錐狀星雲從頭到尾的長度，光要走 7 年</p></div>
+    <div class="card" style="padding:60px 48px;gap:22px"><p class="big n">100–500</p><p class="unit">萬歲</p><p class="mute">星團裡星星的年紀；太陽已經 46 億歲</p></div>
+  </div>
+  <p class="cred" style="font-size:24px">距離依不同研究約 2,300–2,700 光年。資料：NASA、哈伯太空望遠鏡、錢卓 X 射線天文台</p>
+</section>
+
+<!-- 6 三種顏色 -->
+<section class="slide">
+  <h2>紅、藍、黑：一張照片裡有三種星雲</h2>
+  <div class="cols3" style="flex:1">
+    <div style="display:flex;flex-direction:column;gap:22px"><figure class="z" style="height:520px"><img class="ph" src="img/crop-red.jpg" alt="NGC 2264 照片局部：一大片紅色的發光氣體" data-cap="紅色的發射星雲（裁自 ESO 照片）"></figure><h3>紅色：發射星雲</h3><p class="mute">氫氣被熱星的紫外線「照亮」，自己發出紅光。</p></div>
+    <div style="display:flex;flex-direction:column;gap:22px"><figure class="z" style="height:520px"><img class="ph" src="img/crop-blue.jpg" alt="NGC 2264 照片局部：麒麟座 S 附近藍白色的霧狀星雲" data-cap="藍色的反射星雲（裁自 ESO 照片）"></figure><h3>藍色：反射星雲</h3><p class="mute">塵埃像霧，把麒麟座 S 的藍白光反射過來。</p></div>
+    <div style="display:flex;flex-direction:column;gap:22px"><figure class="z" style="height:520px"><img class="ph" src="img/crop-dark.jpg" alt="NGC 2264 照片局部：紅光前面一根黑色的塵埃柱，就是錐狀星雲" data-cap="黑色的暗星雲：錐狀星雲（裁自 ESO 照片）"></figure><h3>黑色：暗星雲</h3><p class="mute">又冷又密的塵埃擋住後面的光，錐狀星雲的黑影就是它。</p></div>
+  </div>
+  <p class="cred">三張都裁自同一張 ESO 照片</p>
+</section>
+
+<!-- 7 育嬰室 -->
+<section class="slide" style="justify-content:space-between">
+  <h2>星星的育嬰室：一團雲怎麼變成一棵樹</h2>
+  <div class="cols4">
+    <div class="card" style="padding:48px 40px"><p class="stepn n">1</p><h3>一大片冷雲</h3><p class="mute">氣體和塵埃聚在一起，比周圍密得多</p></div>
+    <div class="card" style="padding:48px 40px"><p class="stepn n">2</p><h3>塌縮變熱</h3><p class="mute">重力把雲越拉越緊，中心越來越熱</p></div>
+    <div class="card" style="padding:48px 40px"><p class="stepn n">3</p><h3>星星點亮</h3><p class="mute">核心開始發光，一群星星一起誕生</p></div>
+    <div class="card" style="padding:48px 40px;background:#2a2412"><p class="stepn n">4</p><h3>雲被吹散</h3><p class="mute">熱星的紫外線把雲吹走，最密的地方留下來變成柱子</p></div>
+  </div>
+  <div class="tip"><span class="ic">💡</span><p>錐狀星雲正在第 4 步：最密的地方還沒被吹散，裡面可能還會誕生新的星星和行星。</p></div>
+</section>
+
+<!-- 8 哈伯錐狀星雲 -->
+<section class="slide" style="padding-left:1250px;justify-content:center;gap:40px">
+  <figure class="z bleed" style="position:absolute;left:0;top:0;width:1200px;height:1080px"><img class="ph" src="img/hubble-cone.jpg" alt="哈伯太空望遠鏡拍的錐狀星雲上半部：深色的塵埃柱，邊緣有紅色光暈，頂端有幾顆亮星" data-cap="錐狀星雲上半部（2.5 光年）｜影像：NASA、H. Ford (JHU)、G. Illingworth (UCSC/LO)、M. Clampin (STScI)、G. Hartig (STScI)、ACS Science Team、ESA"></figure>
+  <h2>哈伯近看：<br>錐狀星雲是一根<br>正在被吹散的柱子</h2>
+  <div class="list">
+    <div class="dot"><i style="background:var(--red)"></i><p>這是錐狀星雲最上面的 2.5 光年，整根約 7 光年長。</p></div>
+    <div class="dot"><i style="background:var(--red)"></i><p>紅色光暈：熱星的紫外線加熱雲的邊緣，氣體被吹出去、發出紅光。</p></div>
+    <div class="dot"><i style="background:var(--red)"></i><p>最後只會留下最密的部分，裡面還可能誕生新的星星和行星。</p></div>
+  </div>
+  <p class="cred">影像：NASA、ESA、哈伯 ACS 團隊（2002）</p>
+</section>
+
+<!-- 9 史匹哲雪花星團 -->
+<section class="slide" style="padding-left:780px;justify-content:center;gap:40px">
+  <figure class="z" style="position:absolute;left:110px;top:60px;width:570px;height:962px">
+    <img class="ph" src="img/spitzer-snowflake.jpg" alt="史匹哲太空望遠鏡的紅外線影像：綠色和褐色的雲氣中，有一群粉紅色的小亮點，就是雪花星團" data-cap="雪花星團（紅外線）｜影像：NASA/JPL-Caltech/P.S. Teixeira (CfA)">
+    <div class="ring" style="left:236px;top:506px;width:160px;height:160px"></div>
+  </figure>
+  <h2>紅外線之眼：<br>看見藏在塵埃裡的雪花星團</h2>
+  <div class="list">
+    <div class="dot"><i style="background:var(--green)"></i><p>史匹哲太空望遠鏡用紅外線「看穿」塵埃，拍到一群剛出生的星星寶寶（圈起來的粉紅色小點）。</p></div>
+    <div class="dot"><i style="background:var(--green)"></i><p>它們像車輪的輻條、又像雪花一樣排列，所以叫「雪花星團」。</p></div>
+    <div class="dot"><i style="background:var(--green)"></i><p>這些星星之後會慢慢散開，雪花的形狀就會消失。</p></div>
+    <div class="dot"><i style="background:var(--green)"></i><p>人眼看不到紅外線，照片的顏色是科學家替不同的紅外線配上的。</p></div>
+  </div>
+  <p class="cred">影像：NASA/JPL-Caltech/CfA（史匹哲太空望遠鏡，2005）</p>
+</section>
+
+<!-- 10 錢卓 X 光 -->
+<section class="slide" style="padding-left:1120px;justify-content:center;gap:40px">
+  <figure class="z" style="position:absolute;left:110px;top:70px;width:940px;height:940px"><img class="ph" src="img/chandra-tree.jpg" alt="錢卓 X 射線天文台的聖誕樹星團合成影像：綠色的星雲像松針，藍白色的亮點是會發出 X 光的年輕星星，整體轉成一棵正立的聖誕樹" data-cap="聖誕樹星團（X 光＋可見光＋紅外線合成，已轉 160°）｜X 光：NASA/CXC/SAO；可見光：T.A. Rector (NRAO/AUI/NSF and NOIRLab/NSF/AURA)、B.A. Wolpa (NOIRLab/NSF/AURA)；紅外線：NASA/NSF/IPAC/CalTech/Univ. of Massachusetts"></figure>
+  <h2>X 光下，年輕星星<br>像一閃一閃的燈</h2>
+  <div class="list">
+    <div class="dot"><i></i><p>錢卓 X 射線天文台 2023 年發表：綠色是星雲（松針），藍白色是會發出 X 光的年輕星星（燈）。</p></div>
+    <div class="dot"><i></i><p>這些星星有的不到太陽的 1/10 重，有的約 7 倍重。</p></div>
+    <div class="dot"><i></i><p>年輕星星脾氣很大，常常爆發閃焰。網路上的動畫會整齊一起閃，那是為了好看，真實的閃爍各閃各的。</p></div>
+  </div>
+  <p class="cred">X 光：NASA/CXC/SAO；可見光：T.A. Rector、B.A. Wolpa（NOIRLab/NSF）；紅外線：NASA/NSF/IPAC/2MASS。影像已轉 160°</p>
+</section>
+
+<!-- 11 找星圖 -->
+<section class="slide">
+  <h2>從冬季大三角，找到這棵樹</h2>
+  <div style="position:absolute;left:100px;top:210px;width:940px;height:822px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 0 860 700" width="100%" height="100%" role="img" aria-label="星圖：獵戶座參宿四、小犬座南河三、大犬座天狼星連成冬季大三角；從雙子座 ξ 星往下約 3 度，就是聖誕樹星團" style="font-family:'Noto Sans TC',sans-serif"><circle cx="362" cy="392" r="1.7" fill="#9fb0d0" opacity="0.41"/><circle cx="406" cy="411" r="1.0" fill="#9fb0d0" opacity="0.43"/><circle cx="504" cy="555" r="0.9" fill="#9fb0d0" opacity="0.36"/><circle cx="73" cy="567" r="1.5" fill="#9fb0d0" opacity="0.26"/><circle cx="786" cy="675" r="1.5" fill="#9fb0d0" opacity="0.47"/><circle cx="126" cy="11" r="1.3" fill="#9fb0d0" opacity="0.27"/><circle cx="152" cy="169" r="0.8" fill="#9fb0d0" opacity="0.41"/><circle cx="352" cy="590" r="1.3" fill="#9fb0d0" opacity="0.47"/><circle cx="400" cy="464" r="1.3" fill="#9fb0d0" opacity="0.35"/><circle cx="798" cy="697" r="1.6" fill="#9fb0d0" opacity="0.50"/><circle cx="252" cy="161" r="1.1" fill="#9fb0d0" opacity="0.27"/><circle cx="613" cy="280" r="1.6" fill="#9fb0d0" opacity="0.39"/><circle cx="766" cy="593" r="0.8" fill="#9fb0d0" opacity="0.32"/><circle cx="728" cy="329" r="1.8" fill="#9fb0d0" opacity="0.39"/><circle cx="58" cy="441" r="1.6" fill="#9fb0d0" opacity="0.34"/><circle cx="70" cy="233" r="1.8" fill="#9fb0d0" opacity="0.52"/><circle cx="94" cy="172" r="0.9" fill="#9fb0d0" opacity="0.27"/><circle cx="638" cy="124" r="1.4" fill="#9fb0d0" opacity="0.41"/><circle cx="153" cy="512" r="0.9" fill="#9fb0d0" opacity="0.48"/><circle cx="93" cy="295" r="1.0" fill="#9fb0d0" opacity="0.34"/><circle cx="777" cy="562" r="1.1" fill="#9fb0d0" opacity="0.56"/><circle cx="169" cy="276" r="1.7" fill="#9fb0d0" opacity="0.47"/><circle cx="80" cy="693" r="1.0" fill="#9fb0d0" opacity="0.34"/><circle cx="618" cy="230" r="1.1" fill="#9fb0d0" opacity="0.28"/><circle cx="72" cy="408" r="1.0" fill="#9fb0d0" opacity="0.46"/><circle cx="297" cy="317" r="1.8" fill="#9fb0d0" opacity="0.42"/><circle cx="460" cy="607" r="1.0" fill="#9fb0d0" opacity="0.30"/><circle cx="727" cy="572" r="1.0" fill="#9fb0d0" opacity="0.32"/><circle cx="592" cy="658" r="1.0" fill="#9fb0d0" opacity="0.58"/><circle cx="706" cy="422" r="1.2" fill="#9fb0d0" opacity="0.29"/><circle cx="31" cy="674" r="1.0" fill="#9fb0d0" opacity="0.50"/><circle cx="206" cy="577" r="1.4" fill="#9fb0d0" opacity="0.35"/><circle cx="140" cy="504" r="0.9" fill="#9fb0d0" opacity="0.33"/><circle cx="447" cy="597" r="1.4" fill="#9fb0d0" opacity="0.35"/><circle cx="734" cy="143" r="0.8" fill="#9fb0d0" opacity="0.34"/><circle cx="357" cy="42" r="1.0" fill="#9fb0d0" opacity="0.38"/><circle cx="458" cy="92" r="1.2" fill="#9fb0d0" opacity="0.56"/><circle cx="784" cy="460" r="1.5" fill="#9fb0d0" opacity="0.45"/><circle cx="112" cy="25" r="0.8" fill="#9fb0d0" opacity="0.57"/><circle cx="561" cy="674" r="0.8" fill="#9fb0d0" opacity="0.47"/><circle cx="386" cy="511" r="1.1" fill="#9fb0d0" opacity="0.60"/><circle cx="60" cy="382" r="1.5" fill="#9fb0d0" opacity="0.57"/><circle cx="590" cy="493" r="1.6" fill="#9fb0d0" opacity="0.57"/><circle cx="281" cy="480" r="1.7" fill="#9fb0d0" opacity="0.55"/><circle cx="334" cy="553" r="1.7" fill="#9fb0d0" opacity="0.45"/><circle cx="500" cy="268" r="1.4" fill="#9fb0d0" opacity="0.46"/><circle cx="64" cy="448" r="1.8" fill="#9fb0d0" opacity="0.56"/><circle cx="583" cy="272" r="1.5" fill="#9fb0d0" opacity="0.45"/><circle cx="352" cy="587" r="0.9" fill="#9fb0d0" opacity="0.51"/><circle cx="24" cy="421" r="1.3" fill="#9fb0d0" opacity="0.33"/><circle cx="559" cy="348" r="1.4" fill="#9fb0d0" opacity="0.57"/><circle cx="205" cy="8" r="1.1" fill="#9fb0d0" opacity="0.49"/><circle cx="162" cy="119" r="1.7" fill="#9fb0d0" opacity="0.48"/><circle cx="354" cy="624" r="1.1" fill="#9fb0d0" opacity="0.48"/><circle cx="159" cy="302" r="1.6" fill="#9fb0d0" opacity="0.57"/><circle cx="704" cy="269" r="1.4" fill="#9fb0d0" opacity="0.36"/><circle cx="109" cy="348" r="1.6" fill="#9fb0d0" opacity="0.55"/><circle cx="569" cy="665" r="1.1" fill="#9fb0d0" opacity="0.31"/><circle cx="361" cy="193" r="1.0" fill="#9fb0d0" opacity="0.39"/><circle cx="501" cy="346" r="1.1" fill="#9fb0d0" opacity="0.54"/><circle cx="786" cy="317" r="0.9" fill="#9fb0d0" opacity="0.26"/><circle cx="698" cy="29" r="1.5" fill="#9fb0d0" opacity="0.45"/><circle cx="247" cy="554" r="0.8" fill="#9fb0d0" opacity="0.30"/><circle cx="364" cy="17" r="1.6" fill="#9fb0d0" opacity="0.33"/><circle cx="113" cy="33" r="1.4" fill="#9fb0d0" opacity="0.41"/><circle cx="504" cy="459" r="1.6" fill="#9fb0d0" opacity="0.59"/><circle cx="548" cy="140" r="1.3" fill="#9fb0d0" opacity="0.31"/><circle cx="9" cy="331" r="1.5" fill="#9fb0d0" opacity="0.31"/><circle cx="218" cy="242" r="1.5" fill="#9fb0d0" opacity="0.43"/><circle cx="492" cy="529" r="1.2" fill="#9fb0d0" opacity="0.53"/><circle cx="725" cy="61" r="1.7" fill="#9fb0d0" opacity="0.50"/><circle cx="104" cy="317" r="1.4" fill="#9fb0d0" opacity="0.57"/><circle cx="301" cy="398" r="1.7" fill="#9fb0d0" opacity="0.53"/><circle cx="755" cy="325" r="1.5" fill="#9fb0d0" opacity="0.32"/><circle cx="578" cy="573" r="1.4" fill="#9fb0d0" opacity="0.50"/><circle cx="171" cy="630" r="1.8" fill="#9fb0d0" opacity="0.59"/><circle cx="430" cy="554" r="1.1" fill="#9fb0d0" opacity="0.57"/><circle cx="685" cy="244" r="0.9" fill="#9fb0d0" opacity="0.40"/><circle cx="440" cy="538" r="1.3" fill="#9fb0d0" opacity="0.26"/><circle cx="647" cy="45" r="1.6" fill="#9fb0d0" opacity="0.31"/><circle cx="268" cy="552" r="0.9" fill="#9fb0d0" opacity="0.30"/><circle cx="413" cy="506" r="1.6" fill="#9fb0d0" opacity="0.49"/><circle cx="757" cy="345" r="1.7" fill="#9fb0d0" opacity="0.28"/><circle cx="177" cy="369" r="1.1" fill="#9fb0d0" opacity="0.51"/><circle cx="511" cy="366" r="1.6" fill="#9fb0d0" opacity="0.45"/><circle cx="249" cy="267" r="1.6" fill="#9fb0d0" opacity="0.57"/><circle cx="167" cy="596" r="1.8" fill="#9fb0d0" opacity="0.43"/><circle cx="458" cy="141" r="1.3" fill="#9fb0d0" opacity="0.43"/><circle cx="484" cy="19" r="1.8" fill="#9fb0d0" opacity="0.43"/><circle cx="320" cy="561" r="1.4" fill="#9fb0d0" opacity="0.42"/><circle cx="553" cy="46" r="1.3" fill="#9fb0d0" opacity="0.39"/><circle cx="765" cy="646" r="1.1" fill="#9fb0d0" opacity="0.42"/><circle cx="102" cy="304" r="1.6" fill="#9fb0d0" opacity="0.57"/><circle cx="381" cy="222" r="1.0" fill="#9fb0d0" opacity="0.47"/><circle cx="740" cy="91" r="1.6" fill="#9fb0d0" opacity="0.26"/><circle cx="155" cy="159" r="1.5" fill="#9fb0d0" opacity="0.36"/><circle cx="284" cy="434" r="0.9" fill="#9fb0d0" opacity="0.51"/><circle cx="98" cy="357" r="1.1" fill="#9fb0d0" opacity="0.32"/><circle cx="424" cy="306" r="1.2" fill="#9fb0d0" opacity="0.39"/><circle cx="423" cy="112" r="1.0" fill="#9fb0d0" opacity="0.47"/><circle cx="511" cy="371" r="1.7" fill="#9fb0d0" opacity="0.46"/><circle cx="685" cy="163" r="1.5" fill="#9fb0d0" opacity="0.53"/><circle cx="722" cy="221" r="1.1" fill="#9fb0d0" opacity="0.57"/><circle cx="175" cy="699" r="1.7" fill="#9fb0d0" opacity="0.30"/><circle cx="191" cy="509" r="1.1" fill="#9fb0d0" opacity="0.28"/><circle cx="666" cy="295" r="1.6" fill="#9fb0d0" opacity="0.29"/><circle cx="322" cy="480" r="0.8" fill="#9fb0d0" opacity="0.32"/><circle cx="546" cy="638" r="1.8" fill="#9fb0d0" opacity="0.29"/><circle cx="405" cy="531" r="1.3" fill="#9fb0d0" opacity="0.49"/><circle cx="151" cy="49" r="0.9" fill="#9fb0d0" opacity="0.26"/><circle cx="441" cy="360" r="1.4" fill="#9fb0d0" opacity="0.30"/><circle cx="148" cy="143" r="1.6" fill="#9fb0d0" opacity="0.60"/><circle cx="742" cy="67" r="0.9" fill="#9fb0d0" opacity="0.58"/><circle cx="370" cy="535" r="1.1" fill="#9fb0d0" opacity="0.41"/><circle cx="412" cy="301" r="1.4" fill="#9fb0d0" opacity="0.25"/><circle cx="561" cy="591" r="1.0" fill="#9fb0d0" opacity="0.41"/><circle cx="591" cy="284" r="1.0" fill="#9fb0d0" opacity="0.31"/><circle cx="410" cy="11" r="1.7" fill="#9fb0d0" opacity="0.53"/><circle cx="564" cy="603" r="1.4" fill="#9fb0d0" opacity="0.39"/><circle cx="480" cy="353" r="1.8" fill="#9fb0d0" opacity="0.53"/><circle cx="207" cy="638" r="1.5" fill="#9fb0d0" opacity="0.52"/><circle cx="652" cy="284" r="1.7" fill="#9fb0d0" opacity="0.56"/><circle cx="556" cy="537" r="1.6" fill="#9fb0d0" opacity="0.39"/><circle cx="578" cy="49" r="1.1" fill="#9fb0d0" opacity="0.41"/><circle cx="8" cy="249" r="1.4" fill="#9fb0d0" opacity="0.47"/><circle cx="186" cy="661" r="1.5" fill="#9fb0d0" opacity="0.37"/><circle cx="528" cy="399" r="1.3" fill="#9fb0d0" opacity="0.39"/><circle cx="800" cy="450" r="1.5" fill="#9fb0d0" opacity="0.52"/><circle cx="784" cy="16" r="1.4" fill="#9fb0d0" opacity="0.51"/><circle cx="205" cy="281" r="0.9" fill="#9fb0d0" opacity="0.32"/><circle cx="301" cy="69" r="1.1" fill="#9fb0d0" opacity="0.57"/><circle cx="440" cy="355" r="1.8" fill="#9fb0d0" opacity="0.45"/><circle cx="796" cy="447" r="1.6" fill="#9fb0d0" opacity="0.28"/><circle cx="478" cy="531" r="0.8" fill="#9fb0d0" opacity="0.58"/><circle cx="128" cy="330" r="1.0" fill="#9fb0d0" opacity="0.42"/><circle cx="489" cy="41" r="1.7" fill="#9fb0d0" opacity="0.40"/><circle cx="421" cy="418" r="1.2" fill="#9fb0d0" opacity="0.35"/><circle cx="524" cy="392" r="1.1" fill="#9fb0d0" opacity="0.50"/><circle cx="237" cy="10" r="1.0" fill="#9fb0d0" opacity="0.26"/><circle cx="125" cy="528" r="1.2" fill="#9fb0d0" opacity="0.56"/><line x1="543" y1="217" x2="678" y2="236" stroke="#5a6a8c" stroke-width="3" opacity="1"/><line x1="543" y1="217" x2="608" y2="385" stroke="#5a6a8c" stroke-width="3" opacity="1"/><line x1="678" y1="236" x2="648" y2="355" stroke="#5a6a8c" stroke-width="3" opacity="1"/><line x1="608" y1="385" x2="628" y2="372" stroke="#5a6a8c" stroke-width="3" opacity="1"/><line x1="628" y1="372" x2="648" y2="355" stroke="#5a6a8c" stroke-width="3" opacity="1"/><line x1="608" y1="385" x2="577" y2="524" stroke="#5a6a8c" stroke-width="3" opacity="1"/><line x1="648" y1="355" x2="726" y2="498" stroke="#5a6a8c" stroke-width="3" opacity="1"/><line x1="75" y1="256" x2="129" y2="201" stroke="#5a6a8c" stroke-width="3" opacity="1"/><line x1="352" y1="55" x2="318" y2="118" stroke="#5a6a8c" stroke-width="3" opacity="1"/><line x1="543" y1="217" x2="75" y2="256" stroke="#f3c969" stroke-width="3" opacity="0.85" stroke-dasharray="12 10"/><line x1="75" y1="256" x2="318" y2="651" stroke="#f3c969" stroke-width="3" opacity="0.85" stroke-dasharray="12 10"/><line x1="318" y1="651" x2="543" y2="217" stroke="#f3c969" stroke-width="3" opacity="0.85" stroke-dasharray="12 10"/><line x1="320" y1="132" x2="336" y2="158" stroke="#7ccf9e" stroke-width="4"/><path d="M330 160 L340 170 L343 154 Z" fill="#7ccf9e"/><circle cx="543" cy="217" r="19.2" fill="#ffb27a" opacity="0.18"/><circle cx="543" cy="217" r="8.0" fill="#ffb27a"/><circle cx="678" cy="236" r="5.8" fill="#dfe9ff"/><circle cx="608" cy="385" r="5.6" fill="#dfe9ff"/><circle cx="628" cy="372" r="5.6" fill="#dfe9ff"/><circle cx="648" cy="355" r="4.6" fill="#dfe9ff"/><circle cx="726" cy="498" r="21.1" fill="#cfe0ff" opacity="0.18"/><circle cx="726" cy="498" r="8.8" fill="#cfe0ff"/><circle cx="577" cy="524" r="4.8" fill="#dfe9ff"/><circle cx="318" cy="651" r="28.3" fill="#ffffff" opacity="0.18"/><circle cx="318" cy="651" r="11.8" fill="#ffffff"/><circle cx="75" cy="256" r="19.7" fill="#fff4e0" opacity="0.18"/><circle cx="75" cy="256" r="8.2" fill="#fff4e0"/><circle cx="129" cy="201" r="3.2" fill="#dfe9ff"/><circle cx="352" cy="55" r="5.2" fill="#ffffff"/><circle cx="318" cy="118" r="3.0" fill="#fff4e0"/><circle cx="338" cy="180" r="26" fill="#7ccf9e" opacity="0.15"/><path d="M338 166 L326 192 L350 192 Z" fill="#7ccf9e"/><rect x="335" y="192" width="6" height="6" fill="#7ccf9e"/><text x="562" y="210" fill="#eef2f8" font-size="24" font-weight="700" text-anchor="start">參宿四</text><text x="50" y="262" fill="#eef2f8" font-size="24" font-weight="700" text-anchor="end">南河三</text><text x="346" y="658" fill="#eef2f8" font-size="24" font-weight="700" text-anchor="start">天狼星</text><text x="700" y="548" fill="#eef2f8" font-size="24" font-weight="700" text-anchor="start">參宿七</text><text x="700" y="345" fill="#a8b3c8" font-size="24" font-weight="700" text-anchor="start">獵戶座</text><text x="312" y="440" fill="#f3c969" font-size="24" font-weight="700" text-anchor="middle">冬季大三角</text><text x="300" y="124" fill="#eef2f8" font-size="24" font-weight="700" text-anchor="end">雙子座 ξ</text><text x="374" y="62" fill="#eef2f8" font-size="24" font-weight="700" text-anchor="start">井宿三</text><text x="318" y="190" fill="#7ccf9e" font-size="26" font-weight="700" text-anchor="end">聖誕樹星團</text></svg></div>
+  <div style="position:absolute;left:1140px;top:230px;width:670px;display:flex;flex-direction:column;gap:40px">
+    <div class="numrow"><b>1</b><div><h3>找紅色的肩膀</h3><p class="mute" style="font-size:31px">獵戶座左上角的參宿四，帶一點橘紅色。</p></div></div>
+    <div class="numrow"><b>2</b><div><h3>連成大三角</h3><p class="mute" style="font-size:31px">參宿四、南河三、天狼星，三顆亮星連成冬季大三角。</p></div></div>
+    <div class="numrow"><b>3</b><div><h3>從 ξ 星往下一點</h3><p class="mute" style="font-size:31px">三角形上方、雙子座腳邊的 ξ 星往南約 3 度，就是聖誕樹星團。</p></div></div>
+    <p class="cred" style="font-size:24px">星圖是面向南方、它升到最高時的樣子；3 度約是手臂伸直時兩根手指的寬度。</p>
+  </div>
+</section>
+
+<!-- 12 什麼時候看 -->
+<section class="slide">
+  <h2>晚上 8 點抬頭看：二、三月它最高</h2>
+  <div style="display:grid;grid-template-columns:1fr 600px;gap:60px;flex:1;align-items:end">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <p class="mute" style="font-size:28px">晚上 8 點，它離地平線的高度（0° 是地平線，90° 是頭頂）</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:30px;align-items:end;border-bottom:3px solid var(--line);height:700px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px"><p class="n" style="font-size:44px;font-weight:700">20°</p><div style="width:170px;height:125px;background:var(--blue);border-radius:12px 12px 0 0"></div><p style="font-weight:700">12 月中</p><p class="mute" style="font-size:26px">最高在 00:50</p></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px"><p class="n" style="font-size:44px;font-weight:700">45°</p><div style="width:170px;height:281px;background:var(--blue);border-radius:12px 12px 0 0"></div><p style="font-weight:700">1 月中</p><p class="mute" style="font-size:26px">最高在 23:00</p></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px"><p class="n" style="font-size:44px;font-weight:700;color:var(--gold)">72°</p><div style="width:170px;height:450px;background:var(--gold);border-radius:12px 12px 0 0"></div><p style="font-weight:700">2 月中</p><p class="mute" style="font-size:26px">最高在 20:55</p></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px"><p class="n" style="font-size:44px;font-weight:700;color:var(--gold)">72°</p><div style="width:170px;height:450px;background:var(--gold);border-radius:12px 12px 0 0"></div><p style="font-weight:700">3 月中</p><p class="mute" style="font-size:26px">最高在 19:05</p></div>
+      </div>
+    </div>
+    <div class="card" style="gap:26px;align-self:stretch;justify-content:center;padding:48px"><h3 style="color:var(--gold)">12 月中旬的晚上</h3><p>晚上 9 點：約 34°</p><p>晚上 10 點：約 48°</p><p>凌晨 1 點左右最高：約 78°</p><p class="cred" style="font-size:24px">以車城（北緯 22°）計算的估計值</p></div>
+  </div>
+</section>
+
+<!-- 13 工具 -->
+<section class="slide" style="justify-content:space-between">
+  <h2>用不同的工具，看到不同的樹</h2>
+  <table>
+    <thead><tr><th style="width:44%">工具</th><th>看到什麼</th></tr></thead>
+    <tbody>
+      <tr><td>肉眼（像車城這樣的暗空）</td><td>一小團模糊的光（3.9 星等）</td></tr>
+      <tr><td>雙筒望遠鏡</td><td>一群星排成三角形，認得出「樹」</td></tr>
+      <tr><td>天文望遠鏡（低倍）</td><td>樹上的星星變多，樹幹麒麟座 S 最亮</td></tr>
+      <tr><td>相機或智慧望遠鏡長時間曝光</td><td>紅色星雲和錐狀星雲才會出現</td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><span class="ic">💡</span><p>星雲很暗，眼睛幾乎看不出顏色；那些紅色，要靠相機長時間曝光慢慢累積。</p></div>
+</section>
+
+<!-- 14 冷知識 -->
+<section class="slide dark" style="justify-content:center">
+  <figure class="z bleed" style="position:absolute;left:1060px;top:0;width:860px;height:1080px"><img class="ph" src="img/hubble-cone.jpg" alt="哈伯太空望遠鏡拍的錐狀星雲上半部" data-cap="錐狀星雲｜影像：NASA、ESA、哈伯 ACS 團隊"></figure>
+  <div style="position:relative;width:900px;display:flex;flex-direction:column;gap:40px">
+    <p class="kick">冷知識</p>
+    <p class="n" style="font-size:150px;font-weight:700;line-height:1">1785.12.26</p>
+    <h2 style="font-size:58px">錐狀星雲被威廉・赫歇爾<br>發現的那天，剛好是<br>聖誕節的隔天。</h2>
+  </div>
+  <p class="cred" style="position:absolute;left:110px;bottom:70px">影像：NASA、ESA、哈伯 ACS 團隊</p>
+</section>
+
+<!-- 15 任務 -->
+<section class="slide dark" style="justify-content:space-between">
+  <h2>今晚的任務</h2>
+  <div class="cols3">
+    <div class="card" style="padding:52px 44px"><p class="stepn n">1</p><h3 style="font-size:56px">找到它</h3><p class="mute" style="font-size:36px">在冬季大三角裡，找出聖誕樹星團的位置</p></div>
+    <div class="card" style="padding:52px 44px"><p class="stepn n">2</p><h3 style="font-size:56px">數一數</h3><p class="mute" style="font-size:36px">用雙筒望遠鏡，數「樹」上有幾顆星</p></div>
+    <div class="card" style="padding:52px 44px"><p class="stepn n">3</p><h3 style="font-size:56px">找樹幹</h3><p class="mute" style="font-size:36px">找出最亮的那顆：麒麟座 S</p></div>
+  </div>
+  <p style="font-size:50px;font-weight:700;color:var(--green)">冬天的夜空，也有一棵聖誕樹。</p>
+</section>
+
+</div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="放大的照片"><img id="lbImg" alt=""><p id="lbCap"></p></div>
+<div class="hud"><button id="prev" aria-label="上一頁">◀</button><span id="cnt">1 / 15</span><button id="next" aria-label="下一頁">▶</button><button id="fs" aria-label="全螢幕">⛶</button></div>
+<div class="bar" id="bar"></div>
+
+<script>
+{
+const stage=document.getElementById('stage'),slides=[...stage.querySelectorAll('.slide')];
+let cur=0;
+const fit=()=>{const sc=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${sc})`};
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
+document.getElementById('cnt').textContent=`${cur+1} / ${slides.length}`;document.getElementById('bar').style.width=`${(cur+1)/slides.length*100}%`;
+try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}}
+const next=()=>go(cur+1),prev=()=>go(cur-1);
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap');
+const openLb=img=>{lbImg.src=img.currentSrc||img.src;lbImg.alt=img.alt;lbCap.textContent=img.dataset.cap||img.alt;lb.classList.add('on')};
+const closeLb=()=>lb.classList.remove('on');
+stage.querySelectorAll('img.ph').forEach(img=>img.addEventListener('click',e=>{e.stopPropagation();openLb(img)}));
+lb.addEventListener('click',closeLb);
+const fsT=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{
+  if(lb.classList.contains('on')){if(['Escape','Enter',' ','ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key)){e.preventDefault();closeLb()}return}
+  if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='f'||e.key==='F')fsT()});
+document.getElementById('prev').onclick=prev;document.getElementById('next').onclick=next;document.getElementById('fs').onclick=fsT;
+let tx=null;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>60)(d<0?next:prev)()});
+addEventListener('resize',fit);fit();
+const m=location.hash.match(/^#s(\d+)$/);go(m?(+m[1]-1):0);
+}
+</script>
+</body>
+</html>
