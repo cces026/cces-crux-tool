@@ -14,6 +14,7 @@
 | 互動式赫羅圖 | /tools/hr-diagram/ |
 | 太空中的三隻大眼睛（太空望遠鏡簡報） | /tools/telescopes/ |
 | 宇宙裡的聖誕樹（NGC 2264 簡報） | /tools/christmas-tree/ |
+| 天文觀測入門與雙筒望遠鏡操作（教師研習簡報） | /slides/binocular/ |
 | 四季星空認星歌（PDF） | /print/four-seasons-star-song.pdf |
 | 光色螢幕 | /tools/light-color/ |
 | 顏色偵探色塊學習單（PDF） | /print/color-detective.pdf |
